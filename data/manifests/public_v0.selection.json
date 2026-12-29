@@ -1,0 +1,54 @@
+{
+  "dataset_version": "public_v0",
+  "preview_sha256": "ea6e5d7abbb907386338db514928ce812222872e601885c26a4aae3d5feb9d40",
+  "expected_retained_images": 60,
+  "class_mapping": {
+    "source_id": 0,
+    "source_name": "Void",
+    "target_id": 0,
+    "target_name": "empty_space",
+    "scope": "Chỉ các khung được duyệt trong bản đóng gói"
+  },
+  "groups": [
+    {
+      "group_id": "PV0-G01",
+      "retain": "9e8cf1163c52a8c892944edd",
+      "exclude": [
+        "3ad5a1403dfd21ce64235e7c",
+        "42f921e6379979b9fbca9ac3"
+      ],
+      "reason": "Hai góc validation chồng lấn rõ. Ảnh test có đoạn kệ liền kề với dãy chai xịt và chai nhãn cam tương tự. Giữ ảnh test làm đại diện để giảm nguy cơ chéo tập.",
+      "evidence": "overlays/group_PV0-G01.jpg"
+    },
+    {
+      "group_id": "PV0-G02",
+      "retain": "1b0d6dcc51bd70a761830bc5",
+      "exclude": [
+        "0b79157d02706bac0d96f671",
+        "4cd568aa9ca9bbfe29bf4438"
+      ],
+      "reason": "Các góc có dãy sản phẩm chăm sóc chân và mép kệ xanh chồng lấn. Giữ ảnh validation đã duyệt và tạm gác các góc liên quan.",
+      "evidence": "overlays/group_PV0-G02.jpg"
+    },
+    {
+      "group_id": "PV0-G03",
+      "retain": "2a7d92566d569b6f85cccc2c",
+      "exclude": [
+        "58fb52dc4275f1e7c4486922",
+        "07bf85a149e25f00f29a7d93"
+      ],
+      "reason": "Các ảnh có nhiều dãy chai xịt và gói tạo hương ở vị trí tương tự. Giữ một ảnh test để tránh tính nhiều góc chụp như các cảnh độc lập.",
+      "evidence": "overlays/group_PV0-G03.jpg"
+    },
+    {
+      "group_id": "PV0-G04",
+      "retain": "61d4e8e1e795f2760c1a091b",
+      "exclude": [
+        "3f67c74158d95730558b3123",
+        "6994d1b61a9e0780af722dcb"
+      ],
+      "reason": "Dãy sản phẩm khử mùi nam, hộp đỏ trắng và thẻ giá có bố cục chồng lấn. Giữ một ảnh test làm đại diện.",
+      "evidence": "overlays/group_PV0-G04.jpg"
+    }
+  ]
+}

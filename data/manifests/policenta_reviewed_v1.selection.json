@@ -1,0 +1,857 @@
+{
+  "dataset_version": "policenta_reviewed_v1",
+  "reference_lock_sha256": "323b34f7c9956816adf53b9e138d1c9ee0b33c62ff39dd02f29feaf6d4d1c1b1",
+  "input_sha256": {
+    "data/working/label_review/relabel_001/policenta_review/train_val_annotations_002/manifest.csv": "44eed5678abe3bb4be3eda255816388619281257e48f71fcb6582d658aac2760",
+    "data/working/label_review/relabel_001/policenta_review/decisions.json": "272dcb91140ecd3f4b0eec8eea2db61bc7a8b702320e257fd5abcb1717a1b4c2",
+    "data/provenance/policenta_v15.source.json": "337feabdd97242c45cd03b60ecd63f27d514628cbe58b69cbd1bc65df57844a4",
+    "outputs/audits/duplicate_check_20261204T165940Z_7709e8/matches.csv": "a8fa9c601a4f696319e7ed117c8835e58726da65a32e95146170c95398275a7b",
+    "outputs/audits/duplicate_check_20261204T165940Z_7709e8/image_hashes.csv": "13ab5c6c8fc0e4178da9d69e48b1d3d80ffb980b22e8b28f2f55b6b838f2db27",
+    "data/working/label_review/relabel_001/policenta_review/scene_candidates.md": "ff0330663ddfbb94d1a9e8197200a66c78890306fd659f914f9ffd17e925b834",
+    "data/processed/public_v0/manifest.csv": "b1bdb21a84dbe17c25d445c855d92274c794006970efd9a675de96fed9712547",
+    "data/processed/public_v0/lock.json": "323b34f7c9956816adf53b9e138d1c9ee0b33c62ff39dd02f29feaf6d4d1c1b1",
+    "outputs/audits/policenta_reviewed_v1_scenes/geometry_probe.json": "c218c6028a48e7b34f65f0ddb589ca829eaec6d5e8db867456e9cb5e3a3d71cd",
+    "outputs/audits/policenta_reviewed_v1_scenes/phash_review.json": "e5e54afa35eee20c927c818a6a17a4afe99d4898112d7da898c0a97a369571f4",
+    "outputs/audits/policenta_reviewed_v1_scenes/visual_decisions.json": "8e8530d18adc0e8242fd6cdce6ed5cca6bac5b059906740cce86c32bd7a196b8"
+  },
+  "audit_policy": {
+    "protected_original_source_test": 112,
+    "locked_reference_test": 20,
+    "development_hamming_thresholds": {
+      "full": 16,
+      "center_or_cross": 12
+    },
+    "protected_hamming_thresholds": {
+      "full": 16,
+      "center_or_cross": 12
+    },
+    "geometry_candidate_exclusion": true,
+    "development_group_policy": "one representative, prefer original validation"
+  },
+  "groups": [
+    {
+      "group_id": "PC-G001",
+      "members": [
+        "01a969e6d820dc1d6dac618e",
+        "4505f0d45acb6c0e63244dd2"
+      ],
+      "test_link": true,
+      "approved_development_ids": [
+        "01a969e6d820dc1d6dac618e"
+      ],
+      "retained_development_id": null,
+      "links": [
+        {
+          "a": "4505f0d45acb6c0e63244dd2",
+          "b": "01a969e6d820dc1d6dac618e",
+          "method": "prior_possible_scene",
+          "detail": "Codex phát hiện bố cục các tầng tương tự ảnh train 01a969e6d820dc1d6dac618e. Cụm hàng bên hông và bảng giá khác nhau nên chưa xác nhận cùng kệ. Tạm gác khi rà lô 5."
+        }
+      ]
+    },
+    {
+      "group_id": "PC-G002",
+      "members": [
+        "037671d19a5d3057c5262f19",
+        "c505f265c0d0214ead3bb0d6"
+      ],
+      "test_link": true,
+      "approved_development_ids": [
+        "037671d19a5d3057c5262f19"
+      ],
+      "retained_development_id": null,
+      "links": [
+        {
+          "a": "037671d19a5d3057c5262f19",
+          "b": "c505f265c0d0214ead3bb0d6",
+          "method": "conservative_test_phash",
+          "detail": "full=16, crop=22"
+        }
+      ]
+    },
+    {
+      "group_id": "PC-G003",
+      "members": [
+        "042250981065478757c4613b",
+        "3ad5a1403dfd21ce64235e7c",
+        "42f921e6379979b9fbca9ac3",
+        "61720fab5c0edfcb7fb35caa",
+        "9e8cf1163c52a8c892944edd"
+      ],
+      "test_link": true,
+      "approved_development_ids": [
+        "042250981065478757c4613b",
+        "61720fab5c0edfcb7fb35caa"
+      ],
+      "retained_development_id": null,
+      "links": [
+        {
+          "a": "9e8cf1163c52a8c892944edd",
+          "b": "3ad5a1403dfd21ce64235e7c",
+          "method": "locked_scene",
+          "detail": "PV0-G01"
+        },
+        {
+          "a": "9e8cf1163c52a8c892944edd",
+          "b": "42f921e6379979b9fbca9ac3",
+          "method": "locked_scene",
+          "detail": "PV0-G01"
+        },
+        {
+          "a": "042250981065478757c4613b",
+          "b": "9e8cf1163c52a8c892944edd",
+          "method": "conservative_test_phash",
+          "detail": "full=16, crop=18"
+        },
+        {
+          "a": "61720fab5c0edfcb7fb35caa",
+          "b": "3ad5a1403dfd21ce64235e7c",
+          "method": "conservative_test_phash",
+          "detail": "full=16, crop=22"
+        }
+      ]
+    },
+    {
+      "group_id": "PC-G004",
+      "members": [
+        "07bf85a149e25f00f29a7d93",
+        "2a7d92566d569b6f85cccc2c",
+        "541dc135b6113b1aab371418",
+        "58fb52dc4275f1e7c4486922",
+        "caa70b2ad72ad58ab99201f6",
+        "d9f3072fe96506c122de4801",
+        "ec7da9ec04d44f7b08ce6602"
+      ],
+      "test_link": true,
+      "approved_development_ids": [
+        "541dc135b6113b1aab371418",
+        "caa70b2ad72ad58ab99201f6",
+        "ec7da9ec04d44f7b08ce6602"
+      ],
+      "retained_development_id": null,
+      "links": [
+        {
+          "a": "2a7d92566d569b6f85cccc2c",
+          "b": "58fb52dc4275f1e7c4486922",
+          "method": "locked_scene",
+          "detail": "PV0-G03"
+        },
+        {
+          "a": "2a7d92566d569b6f85cccc2c",
+          "b": "07bf85a149e25f00f29a7d93",
+          "method": "locked_scene",
+          "detail": "PV0-G03"
+        },
+        {
+          "a": "07bf85a149e25f00f29a7d93",
+          "b": "2a7d92566d569b6f85cccc2c",
+          "method": "prior_possible_scene",
+          "detail": "Ứng viên train có dãy sản phẩm và cách bày tương tự ảnh test 2a7d92566d569b6f85cccc2c. Tạm gác khỏi lô 5 để đối chiếu khả năng cùng cảnh."
+        },
+        {
+          "a": "541dc135b6113b1aab371418",
+          "b": "ec7da9ec04d44f7b08ce6602",
+          "method": "visual_scene_review",
+          "detail": "Cùng kệ Coca-Cola, các biển 3/$5, vị trí mặt hàng và tầng khớp sau khi dịch góc chụp."
+        },
+        {
+          "a": "541dc135b6113b1aab371418",
+          "b": "58fb52dc4275f1e7c4486922",
+          "method": "conservative_test_phash",
+          "detail": "full=16, crop=20"
+        },
+        {
+          "a": "caa70b2ad72ad58ab99201f6",
+          "b": "2a7d92566d569b6f85cccc2c",
+          "method": "conservative_test_phash",
+          "detail": "full=16, crop=20"
+        },
+        {
+          "a": "ec7da9ec04d44f7b08ce6602",
+          "b": "d9f3072fe96506c122de4801",
+          "method": "conservative_test_phash",
+          "detail": "full=14, crop=22"
+        }
+      ]
+    },
+    {
+      "group_id": "PC-G005",
+      "members": [
+        "099db5cf48b1ae4e89a3ff04",
+        "300cae5f68fe7f14006d2288",
+        "b4f1d9d7cf77e90da8f66d24"
+      ],
+      "test_link": false,
+      "approved_development_ids": [
+        "099db5cf48b1ae4e89a3ff04",
+        "300cae5f68fe7f14006d2288"
+      ],
+      "retained_development_id": "099db5cf48b1ae4e89a3ff04",
+      "links": [
+        {
+          "a": "b4f1d9d7cf77e90da8f66d24",
+          "b": "300cae5f68fe7f14006d2288",
+          "method": "policenta_scene_review",
+          "detail": "Ứng viên 01"
+        },
+        {
+          "a": "099db5cf48b1ae4e89a3ff04",
+          "b": "300cae5f68fe7f14006d2288",
+          "method": "visual_scene_review",
+          "detail": "Cùng kệ đồ trang trí, nối tiếp các lồng hình tim, giỏ đan và lọ trên cùng nhịp tầng."
+        },
+        {
+          "a": "099db5cf48b1ae4e89a3ff04",
+          "b": "300cae5f68fe7f14006d2288",
+          "method": "development_phash_candidate",
+          "detail": "full=18, crop=12"
+        }
+      ]
+    },
+    {
+      "group_id": "PC-G006",
+      "members": [
+        "0b79157d02706bac0d96f671",
+        "1b0d6dcc51bd70a761830bc5",
+        "4cd568aa9ca9bbfe29bf4438"
+      ],
+      "test_link": false,
+      "approved_development_ids": [
+        "1b0d6dcc51bd70a761830bc5"
+      ],
+      "retained_development_id": "1b0d6dcc51bd70a761830bc5",
+      "links": [
+        {
+          "a": "1b0d6dcc51bd70a761830bc5",
+          "b": "0b79157d02706bac0d96f671",
+          "method": "locked_scene",
+          "detail": "PV0-G02"
+        },
+        {
+          "a": "1b0d6dcc51bd70a761830bc5",
+          "b": "4cd568aa9ca9bbfe29bf4438",
+          "method": "locked_scene",
+          "detail": "PV0-G02"
+        },
+        {
+          "a": "4cd568aa9ca9bbfe29bf4438",
+          "b": "1b0d6dcc51bd70a761830bc5",
+          "method": "prior_possible_scene",
+          "detail": "Codex nghi là góc chụp khác của kệ trong ảnh 1b0d6dcc51bd70a761830bc5 vì dãy bao bì Scholl và khay kệ xanh trùng bố cục. Tạm gác khỏi lô 8 để đối chiếu."
+        }
+      ]
+    },
+    {
+      "group_id": "PC-G007",
+      "members": [
+        "0f2b6dcfede56a1b7ccbdd54",
+        "341e61861959e2fb719a44ed"
+      ],
+      "test_link": false,
+      "approved_development_ids": [
+        "341e61861959e2fb719a44ed"
+      ],
+      "retained_development_id": "341e61861959e2fb719a44ed",
+      "links": [
+        {
+          "a": "0f2b6dcfede56a1b7ccbdd54",
+          "b": "341e61861959e2fb719a44ed",
+          "method": "prior_possible_scene",
+          "detail": "Codex nghi là góc chụp khác của kệ trong ảnh 341e61861959e2fb719a44ed vì thứ tự sản phẩm và các tầng dầu gội trùng bố cục. Tạm gác khỏi lô 8 để đối chiếu."
+        }
+      ]
+    },
+    {
+      "group_id": "PC-G008",
+      "members": [
+        "2a37cb7913bda150e1d5276d",
+        "76e8be791d9f67fe4f000097"
+      ],
+      "test_link": false,
+      "approved_development_ids": [
+        "2a37cb7913bda150e1d5276d",
+        "76e8be791d9f67fe4f000097"
+      ],
+      "retained_development_id": "2a37cb7913bda150e1d5276d",
+      "links": [
+        {
+          "a": "2a37cb7913bda150e1d5276d",
+          "b": "76e8be791d9f67fe4f000097",
+          "method": "visual_scene_review",
+          "detail": "Cùng đoạn nối giữa gói lam và gói trắng tím, mép tầng xanh và hộp hình hoa trên bảng sáng."
+        }
+      ]
+    },
+    {
+      "group_id": "PC-G009",
+      "members": [
+        "2d1bc067becacc9a67049e8c",
+        "a66fd0237153fedc56220f40"
+      ],
+      "test_link": true,
+      "approved_development_ids": [
+        "2d1bc067becacc9a67049e8c"
+      ],
+      "retained_development_id": null,
+      "links": [
+        {
+          "a": "2d1bc067becacc9a67049e8c",
+          "b": "a66fd0237153fedc56220f40",
+          "method": "conservative_test_phash",
+          "detail": "full=16, crop=24"
+        }
+      ]
+    },
+    {
+      "group_id": "PC-G010",
+      "members": [
+        "3fa7a2ffec6462a09adf4a5a",
+        "f24f9270401f91c2eda1e94f"
+      ],
+      "test_link": true,
+      "approved_development_ids": [
+        "f24f9270401f91c2eda1e94f"
+      ],
+      "retained_development_id": null,
+      "links": [
+        {
+          "a": "f24f9270401f91c2eda1e94f",
+          "b": "3fa7a2ffec6462a09adf4a5a",
+          "method": "conservative_test_phash",
+          "detail": "full=16, crop=22"
+        }
+      ]
+    },
+    {
+      "group_id": "PC-G011",
+      "members": [
+        "43b7438eaf9ccb370fdd85db",
+        "979d381ee01b3b49e015a0b2"
+      ],
+      "test_link": false,
+      "approved_development_ids": [
+        "43b7438eaf9ccb370fdd85db",
+        "979d381ee01b3b49e015a0b2"
+      ],
+      "retained_development_id": "43b7438eaf9ccb370fdd85db",
+      "links": [
+        {
+          "a": "43b7438eaf9ccb370fdd85db",
+          "b": "979d381ee01b3b49e015a0b2",
+          "method": "visual_scene_review",
+          "detail": "Hai góc chồng lấn, trùng thứ tự hộp Zantac, chai Tums và tem giảm giá."
+        }
+      ]
+    },
+    {
+      "group_id": "PC-G012",
+      "members": [
+        "47509716b63a4cf964b1a72a",
+        "50fb4c032c666af2279dc30c"
+      ],
+      "test_link": true,
+      "approved_development_ids": [
+        "47509716b63a4cf964b1a72a"
+      ],
+      "retained_development_id": null,
+      "links": [
+        {
+          "a": "47509716b63a4cf964b1a72a",
+          "b": "50fb4c032c666af2279dc30c",
+          "method": "conservative_test_phash",
+          "detail": "full=16, crop=20"
+        }
+      ]
+    },
+    {
+      "group_id": "PC-G013",
+      "members": [
+        "6560d071428dfbe2b5f61370",
+        "efa43c261008b77dfa191830"
+      ],
+      "test_link": true,
+      "approved_development_ids": [
+        "6560d071428dfbe2b5f61370"
+      ],
+      "retained_development_id": null,
+      "links": [
+        {
+          "a": "6560d071428dfbe2b5f61370",
+          "b": "efa43c261008b77dfa191830",
+          "method": "test_geometry_candidate",
+          "detail": "34 geometric inliers"
+        }
+      ]
+    },
+    {
+      "group_id": "PC-G014",
+      "members": [
+        "6f61f616c2bab5657edd04c0",
+        "bb996436969fff979c338f7f"
+      ],
+      "test_link": true,
+      "approved_development_ids": [
+        "bb996436969fff979c338f7f"
+      ],
+      "retained_development_id": null,
+      "links": [
+        {
+          "a": "bb996436969fff979c338f7f",
+          "b": "6f61f616c2bab5657edd04c0",
+          "method": "conservative_test_phash",
+          "detail": "full=16, crop=16"
+        }
+      ]
+    },
+    {
+      "group_id": "PC-G015",
+      "members": [
+        "9a447fbf6673897fc5238163",
+        "eb511147bd2fd3b470ece76b"
+      ],
+      "test_link": true,
+      "approved_development_ids": [
+        "eb511147bd2fd3b470ece76b"
+      ],
+      "retained_development_id": null,
+      "links": [
+        {
+          "a": "eb511147bd2fd3b470ece76b",
+          "b": "9a447fbf6673897fc5238163",
+          "method": "conservative_test_phash",
+          "detail": "full=16, crop=16"
+        }
+      ]
+    },
+    {
+      "group_id": "PC-G016",
+      "members": [
+        "dc9f2986d6c9440b5390cf5c",
+        "e98ba3a7d25d04cfaa07fcb0"
+      ],
+      "test_link": false,
+      "approved_development_ids": [
+        "dc9f2986d6c9440b5390cf5c"
+      ],
+      "retained_development_id": "dc9f2986d6c9440b5390cf5c",
+      "links": [
+        {
+          "a": "e98ba3a7d25d04cfaa07fcb0",
+          "b": "dc9f2986d6c9440b5390cf5c",
+          "method": "policenta_scene_review",
+          "detail": "Ứng viên 02"
+        }
+      ]
+    }
+  ],
+  "test_related_ids": [
+    "001ecb2ac969a03743ee45cf",
+    "01a969e6d820dc1d6dac618e",
+    "037671d19a5d3057c5262f19",
+    "042250981065478757c4613b",
+    "0547cb328e34ed242bd8a5fb",
+    "06cd61c3acc07e306726b7ad",
+    "07bf85a149e25f00f29a7d93",
+    "08f359f6358767eb411011bd",
+    "0999e53a84c6137057d2ae25",
+    "0cac5c34a2f63355b80836bb",
+    "0d78e54f308838a7a570b7e4",
+    "0ec7933f65910289d9798e5b",
+    "1294381f7f41e4812ed44b89",
+    "15a7617b2dce88a713494a34",
+    "1f3eca0711753dfcbe19af08",
+    "1f9d1f6aac25ad6fa3a99280",
+    "22f66f143da8f784c33115a7",
+    "247e25b0069bd762bc49f297",
+    "24b17d44da06f75ea9d7bcb0",
+    "26c44877a50e84bca95bbdc8",
+    "2a7d92566d569b6f85cccc2c",
+    "2c196e9a8d0b17ef94f0674c",
+    "2c9bca07b1ded380ddaa1d1b",
+    "2d1bc067becacc9a67049e8c",
+    "2da564a47bbf28896e0639e1",
+    "309bccb80b3048d602962151",
+    "3406bfa06af4de786f9996f6",
+    "3545eeedc3e3a0c86df96173",
+    "36fac03f8c448081be91c5a2",
+    "37d47bb6c445ffa0d2a9dcb1",
+    "3ad5a1403dfd21ce64235e7c",
+    "3b62c040f3ce9a84ff487624",
+    "3ee618bc33ff74664dcb77e5",
+    "3f67c74158d95730558b3123",
+    "3fa7a2ffec6462a09adf4a5a",
+    "42f921e6379979b9fbca9ac3",
+    "4505f0d45acb6c0e63244dd2",
+    "4618db476d3477c57b862dcc",
+    "47509716b63a4cf964b1a72a",
+    "47558d62eb3858d0b89db0a0",
+    "489884cffb48944ab3b6a21a",
+    "48c2802e1844a46be6aa98b0",
+    "4a067e9d559bcc72427efbf4",
+    "4b4b0a749647a0e39496e681",
+    "4f068bbcaa6397ef50185ec2",
+    "50fb4c032c666af2279dc30c",
+    "5106d3e7d5d30d060853caf7",
+    "52af7845bbf37c7e9e4a6f2b",
+    "541dc135b6113b1aab371418",
+    "58fb52dc4275f1e7c4486922",
+    "5a0cbeac8d42d052a0f3d5fd",
+    "5a406a63a186ade1266acd98",
+    "5cab4bb06df3301fb0f985e7",
+    "5e3471dc9fe290f33f86ae13",
+    "5e39936edab503a529487df3",
+    "5ee0a2b560307b7aed6ce2c4",
+    "60276be934a36a92d45111b5",
+    "61720fab5c0edfcb7fb35caa",
+    "61d4e8e1e795f2760c1a091b",
+    "6444b522866ae2dc3638992a",
+    "6560d071428dfbe2b5f61370",
+    "674dd3d9936b202a56c26219",
+    "681d0fad3e0f3f3431e0dae2",
+    "68b5b1e0ebcb10ba6fcca117",
+    "68f487dbacf7b2310f573e73",
+    "6994d1b61a9e0780af722dcb",
+    "6b28017bd4a41e5770ae15b0",
+    "6e1a278576948dcc69f213c9",
+    "6f61f616c2bab5657edd04c0",
+    "6f883cdf034955127228c6a8",
+    "7464d742e7b77271f5227b7f",
+    "7a27eeb99004b4fb43fe289b",
+    "80339266ad71b430733751b7",
+    "811495eb8deb0dfc27e4bd11",
+    "842b72c826b6152b38010303",
+    "8aff79f4ee7769e521036b3e",
+    "8cc2926021783b5d488dddef",
+    "8fdd3e6db47c64be7c7e47e7",
+    "91cec764a4c453eafb2208af",
+    "946c2e63b6bf7cdd4332af54",
+    "96619ea408a76a9d01a3d586",
+    "98bd17365055360054a1b5a1",
+    "9a447fbf6673897fc5238163",
+    "9de422820f3d0049d7bafed6",
+    "9deab969b817291e1944b011",
+    "9e3bd5a3676cd791d20cdcfa",
+    "9e8cf1163c52a8c892944edd",
+    "a15bfff8410c7facb843665c",
+    "a42dc0c8e5993117be82cd0f",
+    "a55f2114497f1c614a9c094d",
+    "a66fd0237153fedc56220f40",
+    "a86820dcda53b0ce839ca7e5",
+    "aa446f3d69b9aabde0582144",
+    "b5220219c5be23a47b936a57",
+    "bb996436969fff979c338f7f",
+    "bea58cbe97d145ebc1948366",
+    "bf91e8b1760f79ddcda0666d",
+    "c206400ef114a8d8dd55eea3",
+    "c505f265c0d0214ead3bb0d6",
+    "c68ce336f58666fff90c0128",
+    "ca0baf95fb9958b39353a627",
+    "caa70b2ad72ad58ab99201f6",
+    "cb60c74f0d3fe92632f3c655",
+    "cd5a69a9fcad66ae741f725f",
+    "d0309b7a8525df8d7b42d26d",
+    "d13fd4d8f4fe3d5fb40f3a0c",
+    "d2cf3642c7a60fbd0ee1eac4",
+    "d75a3822723782f3f1433bd8",
+    "d8341ac29f52cece511cb078",
+    "d9944846b153123f564a44f3",
+    "d9f3072fe96506c122de4801",
+    "dadea4e5d537f97c8acc775c",
+    "de2df35c7e945854760a2569",
+    "e24902f11485aeff94b611b2",
+    "e50e337a4de8bd40851beb45",
+    "e54f33b1221de44dede51c38",
+    "e77c5d7098058aa5c59a5047",
+    "eb511147bd2fd3b470ece76b",
+    "ec7da9ec04d44f7b08ce6602",
+    "efa43c261008b77dfa191830",
+    "f009f590e850b9dc57271bdf",
+    "f023c8d30fd7c2f81ee6ae5d",
+    "f16188914954fbc37e88d767",
+    "f24f9270401f91c2eda1e94f",
+    "f339ac728b911e255690659c",
+    "f3da0f59dd134db5a9e3f080",
+    "f7ead3ec651bdab86a399ade",
+    "fe3bbfef2e79c796a3de7056"
+  ],
+  "retained": {
+    "9ddf16f7e144fb74604d53f0": "",
+    "d66efebd6617baf561f1b031": "",
+    "2b7a5d47bf0e13f6c3baffc0": "",
+    "2875d1b3437ff0382669618b": "",
+    "5619444db6f911dd8f832cc7": "",
+    "86916ca58913f7ec19002c80": "",
+    "a7303cd3461b5b54dc98136d": "",
+    "099db5cf48b1ae4e89a3ff04": "PC-G005",
+    "0adf39986ec2c94fda088c68": "",
+    "cee5c50168a72375d47341b2": "",
+    "505b6cc207670a60ecfca778": "",
+    "f11958f0f6d4ce4426651dfc": "",
+    "8cc36886ba46045c45512dda": "",
+    "bf243c11305741e76a5589fa": "",
+    "768468f73b84902555a4862d": "",
+    "cfc9c95aca2da055c38d1580": "",
+    "b4897377e0efbb0bddf0aa27": "",
+    "d1b61a22f4895754d520611a": "",
+    "03972f552c2f060f5d5d5cf6": "",
+    "418be47f57b27212999e05db": "",
+    "f017913c14a3e25bc06e73cb": "",
+    "0e88db197ed389c0533a9907": "",
+    "3114585db4bce8a0b79ebc60": "",
+    "8a2a0fc75cb19e4cb10f28d0": "",
+    "f117a5ba7c5286c9cd7c4416": "",
+    "f52f0d9bff59e7b25e8a92b7": "",
+    "f79a2233d5425506eb5a7e48": "",
+    "414a306221a891476f24517e": "",
+    "839a07d530ce12b0ac53e446": "",
+    "908c9fe8edca2c0f2f2695a5": "",
+    "0767b5a332667ba9e73f2d18": "",
+    "e984c33e4c5ea33033def52f": "",
+    "c08e0eec38d2c427be583287": "",
+    "bd3dc4b0420ca0cd097f6299": "",
+    "c8c0a04b0c74521b95284abb": "",
+    "fe09fcf6392e907032fe8c00": "",
+    "f137ae1cdf42fa9192845f97": "",
+    "0a36e60ef353a086e68fa4f2": "",
+    "c67a3190404e3a1d5c9751ec": "",
+    "a07bcc9c6659506ec17280e9": "",
+    "c1e44c9d9c2e448c5335a2a7": "",
+    "e38024d4e3a56ad95f42a16d": "",
+    "c3c65acdc7939808a59fd711": "",
+    "1d309c56d864be2c5b14caab": "",
+    "fdcdae177164f38f8bac4008": "",
+    "0dc9c7c9e885565f15fce2ba": "",
+    "61895cc991c55ad14b86e894": "",
+    "04157974ac2d8f29d708379a": "",
+    "5b2cd6b33c4a1b3cbec7e08f": "",
+    "a69b6def3acf9d2363ca53df": "",
+    "166fe934dcad7f6c0ef4f96b": "",
+    "09e79363aec5476b9545bbca": "",
+    "a757de5791aa3893dd411b76": "",
+    "d2630ba4ebf92260b475d395": "",
+    "9b76f55ed5673122db5203d3": "",
+    "100c3b65d7d3b595286f735c": "",
+    "256ac7bed131d5db86d32e35": "",
+    "0e79172ffc438e99180b7658": "",
+    "ada32aa589b98b7a73a81a6a": "",
+    "0a8c0f31b915ca6963109d5d": "",
+    "e9dd8393024d0b959b290756": "",
+    "db7c3d6da020b61432748480": "",
+    "ea8cf0fc1c517b3a3fbd7f95": "",
+    "56be9c3aca21557975cb0754": "",
+    "c48a03b3805444ee1ca051ff": "",
+    "66801c79a1f4535d157415aa": "",
+    "9a44b4f295e9b94071321f5a": "",
+    "8aab3d9c206fb2d914d06950": "",
+    "02031040224a2d23d020e2c0": "",
+    "818fd16a9b6f8d281335ed44": "",
+    "fcfdcf427f17115201e60d55": "",
+    "523134b605da13c2adfc3fed": "",
+    "2b95ef8e0d52799addac20e8": "",
+    "cc7531dce2d737fee0373173": "",
+    "81613ee65261729c03cc326d": "",
+    "aa2e09afa2cd2e04a8ff1bba": "",
+    "2762fa7587451678cd6a2e5e": "",
+    "eee3e73fded1845dc5e13cbf": "",
+    "fb5806a255aa96f66319817b": "",
+    "4021f34ec3841a2ee1eb0b59": "",
+    "89ca2e5a9a2bbb668ae57099": "",
+    "7d315ee8e21cf016934faf32": "",
+    "d1343586e17ae9c9d51ef436": "",
+    "fb93e83d9a5d198158a49a09": "",
+    "38c748f3a8125edd2749ee5e": "",
+    "c39666c1e176426a9033a4ae": "",
+    "6b75180a16405a26976c25ad": "",
+    "3a62f065b95f4a8159d62eec": "",
+    "6d2efdf803eb433c881050b6": "",
+    "2a39dcf9c9e58e00aad66781": "",
+    "10c059f94a7fe1387ac029b5": "",
+    "81030e35b77aec9ba0510571": "",
+    "2ca102d9fe960e6292a36ef9": "",
+    "0af6eab82aa3bc219475180d": "",
+    "080f91af59533517cbb06151": "",
+    "b591e2805528414ab0db742e": "",
+    "6b204e1e45a8cf18dbf1c0c4": "",
+    "f2c55ea56b7e8a055746d057": "",
+    "02b10362b1d405847276cfce": "",
+    "351a19c8951c9e411b78d11b": "",
+    "8869748a60027743a39498ea": "",
+    "3ab6c0ca7536e79aab7ef704": "",
+    "c99e1b1c2d18dbc01df0595b": "",
+    "f29b98f147ebe3f010df4842": "",
+    "5633c8f2eb939d251fecc2eb": "",
+    "e092ed6dc72e551984acc108": "",
+    "b955096a510f167d167ba94b": "",
+    "11ef6bf2276d5e91c8466abb": "",
+    "367184fb5766988721649ced": "",
+    "c53bce391c593a966ad931ea": "",
+    "f71b2823c1c20f850f58fd24": "",
+    "32269df1158ce10877d80c28": "",
+    "cbd7f04f096d35f08c05f8a3": "",
+    "dfe7ed173b011f621af29f81": "",
+    "572a9bc85a7b1228efba8170": "",
+    "96d8d63e8a0fb8ffa551e6d4": "",
+    "e075d3640986127313743269": "",
+    "ab1918da64e92b78cdc1521b": "",
+    "aba3c890b2e9fb9a86b41f5b": "",
+    "8e6cc4517de7a9b619f35760": "",
+    "0e58eb8a16c476275176f632": "",
+    "04f5f89cd507095a26ebad5f": "",
+    "226749c4740ccfdfffb13d1d": "",
+    "6babf3300f3f47136cb8c19c": "",
+    "a9c3ab61bcf66e3416f6dd0a": "",
+    "34d170351ceb6d6a986aad22": "",
+    "11017006545b7ca226e7a701": "",
+    "59f9827db76e0aeca0b8ab70": "",
+    "0e860346138d5ca5a084700f": "",
+    "f2c3188e3972b9d37b83fe79": "",
+    "24dbb95a789fd25dcf226f39": "",
+    "92bdeec46356305a3bce7aa1": "",
+    "36575fd39e7cbcefd7325922": "",
+    "db14c5b5b2540395fead7628": "",
+    "cafa022622cc9896ea18ea0c": "",
+    "34f84ebe028ddbe274d1dcca": "",
+    "5065a1762863ab0d64f3a05c": "",
+    "8ada5a97d164a6f9df318d09": "",
+    "bbcd498dbc6b8d2f4575c336": "",
+    "e80b2e1abbcd037061a20bcc": "",
+    "e1d5e4a98a3d4652310c6a9e": "",
+    "5a3f58c242a6d4c55dfc8fa8": "",
+    "b2b94c7dc6dadff91196e8ac": "",
+    "8456d211deac68d1950bcea4": "",
+    "469bdc3be0aaa9e2767d7edd": "",
+    "0e0ebbbd390cfdcd3ea8e15f": "",
+    "58fa61aa08f60157c551e23f": "",
+    "08942797646ab45a94a904de": "",
+    "7369350d7fc813959bb55f38": "",
+    "1524e7c39c9d6f540cd83930": "",
+    "c23461cf91750530226e7649": "",
+    "99ed7f69cc615550b7859ddc": "",
+    "6e1dd769cd0fffa41114c8fe": "",
+    "43b7438eaf9ccb370fdd85db": "PC-G011",
+    "101c67bf169be3988bd5e8c9": "",
+    "a9d6e7878a9305b07eeebc13": "",
+    "975804fd458867a5074aa787": "",
+    "be622960cafb95f9f363794d": "",
+    "d942ea5b476a3353c92b9c23": "",
+    "1f8402efb865dff36386e09f": "",
+    "4dc213043a350e4641603eb2": "",
+    "9975b3b0db399f1761e86c99": "",
+    "506fb9ee7e6db2072823e237": "",
+    "4d65df4d86f33239b8921500": "",
+    "6d1c5a82d1003f05d30d583a": "",
+    "6a7bbb0456ade4e168a5362e": "",
+    "9f58d0b300c6c9c1f009222f": "",
+    "35296a662a2c5d9d01de2448": "",
+    "757b6f38d68022e5e1af6b0d": "",
+    "063cd479214a2cbc1b62be99": "",
+    "e59b34a242d46a67a34c6a9f": "",
+    "ccbcaf33308c775a279059b6": "",
+    "7e1febd018121b76f99aa78c": "",
+    "dc9f2986d6c9440b5390cf5c": "PC-G016",
+    "d427971c37d543c2b5105528": "",
+    "1b0d6dcc51bd70a761830bc5": "PC-G006",
+    "90722d6100297d1f4a9b5ff4": "",
+    "341e61861959e2fb719a44ed": "PC-G007",
+    "890101ce626f912c4eb1ae7b": "",
+    "c8a07e77eb8642d9867c9b0f": "",
+    "2a37cb7913bda150e1d5276d": "PC-G008",
+    "4510b15541632e658f96783c": "",
+    "03d206ef0884f452514f8bbc": "",
+    "fa02553be924adc2ce6f4bb3": "",
+    "c5b72249f56a27ed5388df21": "",
+    "3c8618a7260fe3de26dd5092": "",
+    "4b6c126f73fd9a39629c8512": "",
+    "2fa5b7988f4768702f60bac8": "",
+    "ef6120ab5ec7920e69a8794e": "",
+    "139acf3525a371014623d29f": "",
+    "e940ea72634e22bce8590087": "",
+    "ad7b9795d797b64286970ce4": "",
+    "9c3ebdf117a6a991044daf8d": "",
+    "b91ea0371130a3d58bc631de": "",
+    "ea715735ad6fde968ca431c2": "",
+    "d74465d88a3d6d82630eeddc": ""
+  },
+  "excluded": {
+    "01a969e6d820dc1d6dac618e": {
+      "source_split": "train",
+      "group_id": "PC-G001",
+      "reason": "possible_test_scene"
+    },
+    "037671d19a5d3057c5262f19": {
+      "source_split": "train",
+      "group_id": "PC-G002",
+      "reason": "possible_test_scene"
+    },
+    "042250981065478757c4613b": {
+      "source_split": "val",
+      "group_id": "PC-G003",
+      "reason": "possible_test_scene"
+    },
+    "61720fab5c0edfcb7fb35caa": {
+      "source_split": "val",
+      "group_id": "PC-G003",
+      "reason": "possible_test_scene"
+    },
+    "541dc135b6113b1aab371418": {
+      "source_split": "train",
+      "group_id": "PC-G004",
+      "reason": "possible_test_scene"
+    },
+    "caa70b2ad72ad58ab99201f6": {
+      "source_split": "train",
+      "group_id": "PC-G004",
+      "reason": "possible_test_scene"
+    },
+    "ec7da9ec04d44f7b08ce6602": {
+      "source_split": "train",
+      "group_id": "PC-G004",
+      "reason": "possible_test_scene"
+    },
+    "300cae5f68fe7f14006d2288": {
+      "source_split": "train",
+      "group_id": "PC-G005",
+      "reason": "another_group_representative"
+    },
+    "76e8be791d9f67fe4f000097": {
+      "source_split": "val",
+      "group_id": "PC-G008",
+      "reason": "another_group_representative"
+    },
+    "2d1bc067becacc9a67049e8c": {
+      "source_split": "train",
+      "group_id": "PC-G009",
+      "reason": "possible_test_scene"
+    },
+    "f24f9270401f91c2eda1e94f": {
+      "source_split": "train",
+      "group_id": "PC-G010",
+      "reason": "possible_test_scene"
+    },
+    "979d381ee01b3b49e015a0b2": {
+      "source_split": "train",
+      "group_id": "PC-G011",
+      "reason": "another_group_representative"
+    },
+    "47509716b63a4cf964b1a72a": {
+      "source_split": "val",
+      "group_id": "PC-G012",
+      "reason": "possible_test_scene"
+    },
+    "6560d071428dfbe2b5f61370": {
+      "source_split": "train",
+      "group_id": "PC-G013",
+      "reason": "possible_test_scene"
+    },
+    "bb996436969fff979c338f7f": {
+      "source_split": "train",
+      "group_id": "PC-G014",
+      "reason": "possible_test_scene"
+    },
+    "eb511147bd2fd3b470ece76b": {
+      "source_split": "val",
+      "group_id": "PC-G015",
+      "reason": "possible_test_scene"
+    }
+  }
+}

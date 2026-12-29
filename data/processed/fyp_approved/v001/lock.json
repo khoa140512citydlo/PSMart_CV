@@ -1,0 +1,23 @@
+{
+  "version": "fyp_approved/v001",
+  "status": "approved_unpartitioned",
+  "class_names": {
+    "0": "empty_space"
+  },
+  "images": 356,
+  "boxes": 1402,
+  "eligible_source_files": 444,
+  "held_source_files": 53,
+  "label_origins": {
+    "approved_draft": 330,
+    "approved_source": 9,
+    "reviewed": 17
+  },
+  "signoff_sha256": "a7cccdb60d0f2fe83fdb14879c05def75b0fd4decc2d13f0abf1abb3fe6518d7",
+  "source_manifest_sha256": "5063ec7b2a82cb863ea731be1eb94111084c976712372496b37ee05b8ea70f68",
+  "metadata_sha256": {
+    "dataset_card.md": "f77c70a6860ef80a021f32c54dfe0095e071de4b2b3c93a7f4372f4bac54d0c5",
+    "manifest.csv": "c852911f5e94d5ca3db5c31ee9b2f91a7bba90e5c289a6fae2f232c69b913984",
+    "source_files.csv": "dbcad13395b2a5290377a63304eeff9634ecfbb39ffdb5d25f1af4eae4e39330"
+  }
+}

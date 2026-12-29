@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phân nhóm Void gốc Policenta</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #17262e; background: #f3f6f7; }
+    * { box-sizing: border-box; }
+    body { max-width: 70rem; margin: 1rem auto; padding: 0 1rem; }
+    h1 { margin: .4rem 0; font-size: 1.7rem; }
+    a { color: #075e51; }
+    .tools, .jump { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem; }
+    .tools { margin: 1rem 0; }
+    .tools label { display: grid; gap: .25rem; }
+    input, select, button { font: inherit; padding: .45rem; border: 1px solid #92a6ad; border-radius: .35rem; background: white; }
+    button { cursor: pointer; }
+    fieldset { border: 1px solid #aabdc3; border-radius: .4rem; margin: 0; padding: .5rem .75rem .7rem; }
+    #groups { display: flex; flex-wrap: wrap; gap: .55rem 1rem; }
+    #groups label { white-space: nowrap; }
+    .swatch { display: inline-block; width: .75rem; height: .75rem; margin: 0 .2rem; border-radius: .15rem; background: var(--group); }
+    .review { display: grid; grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); gap: 1rem; }
+    canvas { display: block; width: 100%; height: auto; border-radius: .4rem; background: #203139; }
+    aside { background: #fff; padding: .75rem; border: 1px solid #bccbd0; border-radius: .4rem; align-self: start; }
+    h2 { margin: 0 0 .5rem; font-size: 1.05rem; }
+    #regions { padding-left: 1.3rem; margin: 0; }
+    #regions li { margin: .25rem 0; }
+    #regions button { width: 100%; text-align: left; border-left: .25rem solid var(--group); }
+    #regions button[aria-pressed="true"] { background: #e7f1f2; }
+    .evidence { font-size: .85rem; color: #4a6070; display: block; }
+    @media (max-width: 48rem) { .review { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <h1>Phân nhóm Void gốc Policenta</h1>
+  <nav aria-label="Kết quả rà nhãn">
+    <a id="reportLink" href="bao_cao.md">Báo cáo</a> · <a id="regionLink" href="phan_nhom_void.csv">Nhãn từng Void</a> · <a id="imageLink" href="theo_anh.csv">Danh mục ảnh</a>
+  </nav>
+  <section class="tools" aria-label="Chọn ảnh">
+    <label>Tập ảnh<select id="split"></select></label>
+    <button id="previous" type="button">Ảnh trước</button>
+    <label>Mã ảnh<select id="photo"></select></label>
+    <button id="next" type="button">Ảnh sau</button>
+    <form id="jump" class="jump">
+      <label>Tìm mã ảnh<input id="code" placeholder="P085" size="8"></label>
+      <button type="submit">Tìm</button>
+    </form>
+  </section>
+  <fieldset><legend>Khung hiển thị</legend><div id="groups"></div></fieldset>
+  <p id="details" role="status"></p>
+  <section class="review" aria-label="Ảnh và nhóm Void">
+    <canvas id="canvas" width="416" height="416" aria-label="Ảnh có các Void gốc đã gán nhóm"></canvas>
+    <aside>
+      <h2>Void trên ảnh</h2>
+      <ol id="regions"></ol>
+      <p id="empty" hidden></p>
+    </aside>
+  </section>
+  <script>
+    const items = /*__VOID_GROUP_ITEMS__*/;
+    const view = /*__VOID_GROUP_OPTIONS__*/ {};
+    const splits = {val: "Validation", train: "Train", test: "Test", held: "Giữ riêng"};
+    const groups = {
+      G1: {label: "Trống thật", color: "#21df9b"}, G2: {label: "Hở giữa", color: "#72d9ff"},
+      G3: {label: "Hở trên", color: "#ffe172"}, G4: {label: "Nghi vơi", color: "#ffad70"},
+      G5: {label: "Nghi vơi sâu", color: "#d1a2ff"}, G6: {label: "Chưa rõ", color: "#ff9abe"},
+    };
+    if (view.fiveClass) {
+      delete groups.G6;
+      groups.ignored = {label: "Chưa đủ căn cứ", color: "#e0e7ee", marker: "—"};
+      groups.excluded_wrong = {label: "Khung loại", color: "#ff9abe", marker: "×"};
+    }
+    const evidenceLabels = {
+      prior_confirmed: "Có quyết định rà trước",
+      visual_recheck: "Đã đối chiếu trực quan ở lượt này",
+      prior_proposal: "Đề xuất từ lượt rà trước",
+      prior_quarantined: "Vùng từng được giữ riêng",
+      recent_proposal: "Đề xuất từ lượt rà gần đây",
+      source_rejected: "Khung nguồn từng bị loại",
+      unreviewed: "Chưa có nhóm xác nhận",
+      mapped: "Đã rà lại và chuyển nhóm",
+    };
+    const get = id => document.getElementById(id);
+    if (view.fiveClass) {
+      document.title = "Policenta v15 · Void G1–G5";
+      document.querySelector("h1").textContent = document.title;
+      get("reportLink").href = "dataset_card.md";
+      get("regionLink").href = "nhan_theo_void.csv";
+      get("imageLink").href = "manifest.csv";
+    }
+    const split = get("split");
+    const list = get("photo");
+    const canvas = get("canvas");
+    const pen = canvas.getContext("2d");
+    const enabled = new Set(Object.keys(groups).filter(key => !groups[key].marker));
+    let visible = [];
+    let selected;
+    let focus;
+    let picture;
+
+    const groupKey = region => region.group ? `G${String(region.group).replace(/^G/, "")}` :
+      (region.evidence === "excluded_wrong" ? "excluded_wrong" : "ignored");
+    const awaiting = region => view.fiveClass ? !region.group :
+      region.evidence === "unreviewed" || region.evidence === "source_rejected";
+    const groupLabel = key => groups[key].marker ? groups[key].label : `${key} ${groups[key].label}`;
+    const shown = () => selected?.regions.filter(region => enabled.has(groupKey(region))) ?? [];
+
+    function points(region) {
+      const [l, t, r, b] = region.box;
+      return region.poly?.length ? region.poly : [[l, t], [r, t], [r, b], [l, b]];
+    }
+
+    function outline(region) {
+      const key = groupKey(region);
+      const color = groups[key].color;
+      pen.beginPath();
+      points(region).forEach(([x, y], i) => pen[i === 0 ? "moveTo" : "lineTo"](x * canvas.width, y * canvas.height));
+      pen.closePath();
+      pen.setLineDash(awaiting(region) ? [5, 3] : []);
+      pen.strokeStyle = color;
+      pen.lineWidth = focus === region ? 4 : 2;
+      pen.stroke();
+      const label = `${groups[key].marker ?? key} · ${region.line}`;
+      pen.font = "bold 11px system-ui";
+      pen.textBaseline = "top";
+      const x = Math.min(region.box[0] * canvas.width, canvas.width - pen.measureText(label).width - 6);
+      const y = Math.max(0, region.box[1] * canvas.height - 14);
+      pen.fillStyle = "#14212b";
+      pen.fillRect(x, y, pen.measureText(label).width + 6, 14);
+      pen.fillStyle = color;
+      pen.fillText(label, x + 3, y + 1);
+    }
+
+    function paint() {
+      pen.clearRect(0, 0, canvas.width, canvas.height);
+      if (!picture) return;
+      pen.drawImage(picture, 0, 0);
+      shown().filter(region => region !== focus).forEach(outline);
+      if (focus && enabled.has(groupKey(focus))) outline(focus);
+    }
+
+    function updateRegions() {
+      const regions = shown();
+      get("empty").hidden = regions.length > 0;
+      get("empty").textContent = selected?.source_count ? "Các mục đang bật không có khung trên ảnh này." : "Ảnh này có nhãn nguồn rỗng.";
+      get("regions").replaceChildren(...regions.map(region => {
+        const key = groupKey(region);
+        const line = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.style.setProperty("--group", groups[key].color);
+        button.textContent = `Dòng ${region.line} · ${groupLabel(key)}`;
+        button.setAttribute("aria-pressed", String(region === focus));
+        const evidence = region.reason || evidenceLabels[region.evidence];
+        if (evidence) {
+          const note = document.createElement("span");
+          note.className = "evidence";
+          note.textContent = evidence;
+          button.append(note);
+        }
+        button.addEventListener("click", () => {
+          focus = region === focus ? null : region;
+          get("regions").querySelectorAll("button").forEach((entry, i) => entry.setAttribute("aria-pressed", String(regions[i] === focus)));
+          paint();
+        });
+        line.append(button);
+        return line;
+      }));
+    }
+
+    function show(item) {
+      if (!item) return;
+      selected = item;
+      focus = null;
+      picture = null;
+      list.value = item.code;
+      const index = visible.indexOf(item);
+      get("previous").disabled = index < 1;
+      get("next").disabled = index >= visible.length - 1;
+      const pending = item.regions.filter(awaiting).length;
+      const details = `${item.code} · ${item.source_count} Void gốc`;
+      const pendingLabel = view.fiveClass ? "khung ngoài năm lớp" : "G6 chờ xác nhận";
+      get("details").textContent = pending ? `${details} · ${pending} ${pendingLabel}` : details;
+      updateRegions();
+      paint();
+      const image = new Image();
+      image.onload = () => {
+        if (selected !== item) return;
+        picture = image;
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        paint();
+      };
+      image.onerror = () => {
+        if (selected === item) get("details").textContent += " · Không mở được ảnh";
+      };
+      image.src = item.image;
+    }
+
+    function changeSplit(code) {
+      visible = items.filter(item => item.split === split.value);
+      list.replaceChildren(...visible.map(item => new Option(item.code, item.code)));
+      show(visible.find(item => item.code === code) ?? visible[0]);
+    }
+
+    for (const [key, group] of Object.entries(groups)) {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.checked = enabled.has(key);
+      const swatch = document.createElement("span");
+      swatch.className = "swatch";
+      swatch.style.setProperty("--group", group.color);
+      input.addEventListener("change", () => {
+        if (input.checked) enabled.add(key);
+        else enabled.delete(key);
+        updateRegions();
+        paint();
+      });
+      label.append(input, swatch, groupLabel(key));
+      get("groups").append(label);
+    }
+    for (const [key, label] of Object.entries(splits)) {
+      if (items.some(item => item.split === key)) split.add(new Option(label, key));
+    }
+    split.addEventListener("change", () => changeSplit());
+    list.addEventListener("change", () => show(visible.find(item => item.code === list.value)));
+    get("previous").addEventListener("click", () => show(visible[visible.indexOf(selected) - 1]));
+    get("next").addEventListener("click", () => show(visible[visible.indexOf(selected) + 1]));
+    get("jump").addEventListener("submit", event => {
+      event.preventDefault();
+      const item = items.find(row => row.code === get("code").value.trim().toUpperCase());
+      if (!item) {
+        get("details").textContent = "Không thấy mã ảnh trong danh mục.";
+        return;
+      }
+      split.value = item.split;
+      changeSplit(item.code);
+    });
+    changeSplit("P085");
+  </script>
+</body>
+</html>

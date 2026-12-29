@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "example_only": false,
+  "source_id": "fyp_v4",
+  "publisher": "FYP",
+  "project_url": "https://universe.roboflow.com/fyp-ormnr/supermarket-empty-shelf-detector",
+  "version_url": "https://universe.roboflow.com/fyp-ormnr/supermarket-empty-shelf-detector/dataset/4",
+  "version_id": 4,
+  "version_display_name": null,
+  "license_as_listed": null,
+  "web_information_checked_on": null,
+  "published_metadata": {},
+  "download_record": {
+    "downloaded_at": null,
+    "export_format": "YOLO detection structure",
+    "relative_zip_path": "data/raw/public/fyp_v4/Supermarket Empty Shelf Detector.v4i.yolov8.zip",
+    "zip_sha256": "c4a489339db5526375d291f1e879ee6b9b1a921542a9efea659eb5a4fb648755",
+    "relative_export_directory": "data/raw/public/fyp_v4/Supermarket Empty Shelf Detector.v4i.yolov8",
+    "archive_linkage": "verified_by_member_sha256",
+    "archive_verified_entry_count": 997,
+    "download_date_evidence": "Actual user download date not confirmed."
+  },
+  "observed_export": {
+    "verified": true,
+    "image_count": 497,
+    "split_counts": {
+      "train": 350,
+      "val": 97,
+      "test": 50
+    },
+    "class_id_to_name": {
+      "0": "100- O-O-S"
+    },
+    "source_readme_paths": [
+      "data/raw/public/fyp_v4/Supermarket Empty Shelf Detector.v4i.yolov8/README.dataset.txt",
+      "data/raw/public/fyp_v4/Supermarket Empty Shelf Detector.v4i.yolov8/README.roboflow.txt"
+    ],
+    "audit_report_path": "outputs/audits/fyp_v4_20261204T165933Z_edb8e16b/report.json",
+    "source_license_paths": [],
+    "source_yaml_path": "data/raw/public/fyp_v4/Supermarket Empty Shelf Detector.v4i.yolov8/data.yaml",
+    "source_identity": {
+      "status": "declared_metadata_matches_target",
+      "authenticated": false,
+      "roboflow_yaml_metadata": {
+        "workspace": "fyp-ormnr",
+        "project": "supermarket-empty-shelf-detector",
+        "version": 4,
+        "license": "CC BY 4.0",
+        "url": "https://universe.roboflow.com/fyp-ormnr/supermarket-empty-shelf-detector/dataset/4"
+      }
+    },
+    "license_evidence": {
+      "data/raw/public/fyp_v4/Supermarket Empty Shelf Detector.v4i.yolov8/data.yaml": "CC BY 4.0",
+      "data/raw/public/fyp_v4/Supermarket Empty Shelf Detector.v4i.yolov8/README.dataset.txt": "CC BY 4.0"
+    }
+  },
+  "derived_dataset": {
+    "version": null,
+    "class_mapping_decision_path": null,
+    "annotation_policy_version": null,
+    "manifest_path": null,
+    "changes_log_path": null
+  },
+  "notes": "Observed counts describe the supplied files. Declared YAML metadata does not authenticate the publisher. No semantic mapping or split assignment was performed."
+}

@@ -1,0 +1,67 @@
+{
+  "source": "retail_shelf_v2",
+  "decision": "exclude_from_retail_review",
+  "approved_by": "user",
+  "approved_on": "2026-12-11",
+  "statement": "loại 7 ảnh đi, ngoài ra tôi muốn xem 144 ảnh",
+  "eligibility_ledger": "data/processed/public_v4/retail_decisions.csv",
+  "eligibility_ledger_sha256": "47e6a63e67d7f9529aa4ec98d48081d96de9cdd0a3ccc14cf39f01e13ce2522a",
+  "excluded": [
+    {
+      "review_id": "RT005",
+      "image_id": "007f239a7470c92d3e1bf336",
+      "source_split": "val",
+      "source_image_path": "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8/valid/images/test_122_jpg.rf.963ea99f04b9804818d05a2ca4281e42.jpg",
+      "source_label_path": "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8/valid/labels/test_122_jpg.rf.963ea99f04b9804818d05a2ca4281e42.txt",
+      "prior_decision": "no_usable_empty_label"
+    },
+    {
+      "review_id": "RT010",
+      "image_id": "d32e07afc7b45bbc70e5e98c",
+      "source_split": "train",
+      "source_image_path": "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8/train/images/test_56_jpg.rf.c9b2f0a7cdaa6eadf7577000c372f7f3.jpg",
+      "source_label_path": "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8/train/labels/test_56_jpg.rf.c9b2f0a7cdaa6eadf7577000c372f7f3.txt",
+      "prior_decision": "no_usable_empty_label"
+    },
+    {
+      "review_id": "RT138",
+      "image_id": "e679ba7a3d55bc0aac5caee1",
+      "source_split": "val",
+      "source_image_path": "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8/valid/images/train_223_jpg.rf.a302783d77ca78ff8634ea64c8ceec55.jpg",
+      "source_label_path": "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8/valid/labels/train_223_jpg.rf.a302783d77ca78ff8634ea64c8ceec55.txt",
+      "prior_decision": "no_usable_empty_label"
+    },
+    {
+      "review_id": "RT166",
+      "image_id": "4899c2a7dcd75b4f73190efb",
+      "source_split": "train",
+      "source_image_path": "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8/train/images/train_250_jpg.rf.0c41755276dac1a4d563a980b98a9ffb.jpg",
+      "source_label_path": "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8/train/labels/train_250_jpg.rf.0c41755276dac1a4d563a980b98a9ffb.txt",
+      "prior_decision": "no_usable_empty_label"
+    },
+    {
+      "review_id": "RT348",
+      "image_id": "72e8471aec3a77053f6677e6",
+      "source_split": "train",
+      "source_image_path": "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8/train/images/train_431_jpg.rf.437b16fa46a0ca3b3ab9d58db3946817.jpg",
+      "source_label_path": "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8/train/labels/train_431_jpg.rf.437b16fa46a0ca3b3ab9d58db3946817.txt",
+      "prior_decision": "no_usable_empty_label"
+    },
+    {
+      "review_id": "RT710",
+      "image_id": "61a0c703c7e3ae12c79d643c",
+      "source_split": "val",
+      "source_image_path": "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8/valid/images/train_810_jpg.rf.e281ac810589fde5ac91bbc8dcfab193.jpg",
+      "source_label_path": "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8/valid/labels/train_810_jpg.rf.e281ac810589fde5ac91bbc8dcfab193.txt",
+      "prior_decision": "no_usable_empty_label"
+    },
+    {
+      "review_id": "RT791",
+      "image_id": "3c421339cc2ff67cfeeeb7f9",
+      "source_split": "train",
+      "source_image_path": "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8/train/images/train_892_jpg.rf.64e751a6b91b9636be4347c414cd0437.jpg",
+      "source_label_path": "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8/train/labels/train_892_jpg.rf.64e751a6b91b9636be4347c414cd0437.txt",
+      "prior_decision": "no_usable_empty_label"
+    }
+  ]
+}

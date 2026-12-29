@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "dataset_version": "public_test/v001",
+  "status": "locked",
+  "approval": {
+    "reviewer": "user",
+    "date": "2026-12-11",
+    "decision": "vậy chốt 162 ảnh để test đó luôn đi"
+  },
+  "development_dataset": "data/processed/public_v1",
+  "development_sha256": {
+    "manifest.csv": "adce60e54761926568e3315f5171cfed6658f8ad1d21e2ba215d6941e2d09650",
+    "lock.json": "f8f2d30e232dc0d6e29994772cffe074ad7827c567d6575cb8e9c15b70272e6e"
+  },
+  "development_overlap_candidates": 0,
+  "summary": {
+    "files": 162,
+    "unique_sha256": 152,
+    "known_scene_groups": 148,
+    "by_source": {
+      "policenta_v15": 112,
+      "fyp_v4": 50
+    },
+    "by_label_origin": {
+      "source_bulk_approved": 140,
+      "public_v1_reviewed": 20,
+      "prior_corrected": 2
+    },
+    "boxes": 1094,
+    "confirmed_negative": 2
+  },
+  "metadata_sha256": {
+    "manifest.csv": "f7a09c8a36d59851ab28d898bcb7543312ed7de0a5e5ed53a982fa6d0f9c90d8",
+    "group_links.csv": "49abe4eb4017ffb184e9a0a41782bd422041178c5764620b3f3f71a91eb31daf",
+    "dataset_card.md": "83b577a89bd645e0f0d22e6fc0a1a193aa8ea3ceaf421f2ab300544fdabc42de"
+  }
+}

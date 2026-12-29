@@ -1,0 +1,9 @@
+{
+  "reviewer": "user",
+  "reviewed_at": "2026-12-10",
+  "approved_images": 930,
+  "manifest": "data/working/label_review/relabel_001/policenta_review/train_val_annotations_003/manifest.csv",
+  "manifest_sha256": "192e2cfad9852377bb5de96362afe77387db89dd8a5626217110b93d55be65bb",
+  "statement": "Người dùng chốt cả 930 ảnh Policenta trong danh mục để dùng cho train và validation và yêu cầu đưa vào bộ dữ liệu đã tạo, dùng các nhãn hiện có mà không rà lại ảnh.",
+  "label_policy": "reviewed_then_working_then_source_void"
+}

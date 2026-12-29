@@ -1,0 +1,7 @@
+path: D:/PSMart_CV/data/processed/public_v5
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: empty_space
+nc: 1

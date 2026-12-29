@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="vi" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d3433">
+  <meta name="description" content="Soi ảnh kệ, rà khung trống G1, đối chiếu dự đoán và xem kết quả thực nghiệm Policenta.">
+  <meta name="page-type" content="software"><meta name="site-kind" content="software">
+  <title>Giám sát kệ hàng | PS MART Shelf AI</title>
+  <link rel="icon" href="/static/shelf.svg">
+  <link rel="preload" as="font" href="/static/fonts/latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/static/fonts/vi.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/app.css?v=20261213.31">
+  <link rel="stylesheet" href="/static/viewer.css?v=20261213.31">
+  <link rel="stylesheet" href="/static/experiments.css?v=20261213.31">
+  <link rel="stylesheet" href="/static/workspace.css?v=20261213.31">
+  <link rel="stylesheet" href="/static/analysis.css?v=20261213.31">
+  <link rel="stylesheet" href="/static/library.css?v=20261213.31">
+  <link rel="stylesheet" href="/static/training.css?v=20261213.31">
+  <meta name="shelf-versions" content="/api/versions">
+  <link rel="stylesheet" href="/monitor/monitor.css">
+  <link rel="stylesheet" href="/monitor/history.css">
+  <link rel="stylesheet" href="/monitor/inspection.css">
+  <script type="module" src="/monitor/app.js"></script>
+</head>
+<body>
+  <header class="monitor-top">
+    <a class="skip" href="#main">Đến nội dung chính</a>
+    <div class="shell nav-inner">
+      <a href="#kiem-tra" class="brand"><img src="/static/shelf.svg" alt="" width="36" height="36"><b>PS MART</b><span>Shelf AI</span></a>
+      <div class="version-rail" id="versions" role="group" aria-label="Phiên bản huấn luyện" hidden>
+        <button type="button" data-version="v3" title="Huấn luyện V3">V3</button>
+        <button type="button" data-version="v31" title="Huấn luyện V3.1">V3.1</button>
+      </div>
+      <nav aria-label="Chức năng">
+        <a href="#kiem-tra" id="kiem-tra" aria-current="page"><i data-i="scan"></i>Kiểm tra kệ</a>
+        <a href="#lich-su" id="lich-su"><i data-art="clock"></i>Lịch sử</a>
+        <a href="#doi-chieu-anh" id="doi-chieu-anh"><i data-i="compare"></i>Đối chiếu<span class="nav-suffix"> mô hình</span></a>
+        <a href="#so-sanh" id="so-sanh"><i data-i="chart"></i>Thực nghiệm</a>
+        <a href="#qua-trinh-hoc" hidden>Quá trình học</a>
+        <a href="#nguong-va-loi" hidden>Ngưỡng và lỗi</a>
+        <a href="#doi-chung" hidden>Đối chứng V3.1</a>
+      </nav>
+      <div class="system">
+        <span id="health" role="status">Đang kết nối…</span>
+        <button class="ic" id="help" aria-label="Hướng dẫn và phím tắt" title="Hướng dẫn và phím tắt"><i data-i="help"></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="desk" class="shell">
+      <div class="titlebar">
+        <div class="page-ident"><h1 id="page-title">Giám sát kệ hàng</h1>
+          <span id="photo-source"></span><p id="photo-summary" role="status"></p></div>
+        <div class="model-pick">
+          <span id="model-label" class="sr-only">Mô hình nhận diện</span>
+            <div class="select-main"><i data-i="cpu"></i><select id="detector" disabled aria-label="Mô hình nhận diện"></select><i data-i="chevron-down"></i></div>
+            <div id="model-choices" role="group" aria-labelledby="model-label"></div>
+        </div>
+        <div class="sources">
+          <button id="use-sample" class="btn" aria-haspopup="dialog"><i data-i="gallery"></i>Ảnh mẫu</button>
+          <button class="btn upload-photo" id="pick-photo"><i data-i="upload"></i><span>Chọn từ máy</span></button>
+          <button class="btn capture" id="capture" title="Chụp ảnh kệ" aria-label="Chụp ảnh kệ"><i data-i="camera"></i>Chụp ảnh</button>
+          <div class="save-slot">
+            <button class="btn primary" id="save-inspection" disabled aria-haspopup="dialog"><i data-art="save"></i>Lưu lượt kiểm tra</button>
+            <a id="open-saved" class="btn" href="#lich-su" hidden><i data-i="check"></i>Xem lượt đã lưu<i data-art="arrow"></i></a>
+          </div>
+          <input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
+          <input type="file" id="camera-input" accept="image/*" capture="environment" hidden>
+        </div>
+      </div>
+      <div id="notification" class="notice" role="alert" hidden><span></span><button class="ic" aria-label="Đóng thông báo"><i data-i="close"></i></button></div>
+      <section id="inspection" aria-label="Không gian kiểm tra kệ">
+        <div id="shortcuts" hidden aria-label="Ảnh mẫu mở nhanh">
+            <h2>Ảnh mẫu</h2>
+            <div id="quick-photos"></div>
+            <button id="browse-photos" class="ic" title="Thư viện ảnh mẫu" aria-label="Thư viện ảnh mẫu"><i data-i="grid"></i>Thư viện</button>
+          </div>
+        <article id="stage" class="panel">
+          <div class="photo-head">
+            <div class="file-label"><i data-i="image"></i><b id="file-name">Ảnh kệ</b><span id="dimensions"></span></div>
+            <div class="layers">
+              <button class="layer" data-predictions aria-pressed="true"><i data-i="eye"></i>Dự đoán</button>
+              <button class="layer" data-reference aria-pressed="false" hidden><span class="dashed"></span>Nhãn tham chiếu</button>
+            </div>
+          </div>
+          <div class="image-layout">
+            <div id="photo-view" class="image-view" aria-label="Ảnh kệ và khung dự đoán"></div>
+            <div id="busy" class="busy" role="status"><span class="spinner"></span>Đang mở ảnh…</div>
+            <div class="ref-info" data-reference-info hidden></div>
+            <span id="original" hidden>Ảnh gốc</span>
+          </div>
+          <div class="viewer-foot">
+            <div class="zoom-tools" data-zoom></div>
+            <button class="ic" id="export-review" disabled title="Tải dự đoán và kết quả rà ảnh dạng CSV" aria-label="Tải dự đoán và kết quả rà ảnh dạng CSV"><i data-i="download"></i></button>
+            <span class="key-hint">Giữ <kbd>Space</kbd> xem ảnh gốc</span>
+            <button class="ic" id="fullscreen" aria-label="Toàn màn hình" title="Toàn màn hình (F)"><i data-i="expand"></i></button>
+          </div>
+        </article>
+        <aside class="panel rail" aria-label="Phân tích ảnh">
+          <div class="round-head">
+            <div class="progress-dial" aria-hidden="true">
+              <svg viewBox="0 0 76 76" fill="none" stroke-width="6"><circle cx="38" cy="38" r="34" stroke="#d8e8df"/><circle id="checked-arc" cx="38" cy="38" r="34" pathLength="100" transform="rotate(-90 38 38)" stroke="#007655" stroke-linecap="round" stroke-dasharray="0 100"/></svg>
+              <span id="review-amount">—</span>
+            </div>
+            <div class="round-info">
+              <h2>Rà soát G1</h2>
+              <p id="round-status">Chờ kết quả</p>
+            </div>
+            <button type="button" class="btn" id="review-next" disabled>Rà G1 <i data-art="arrow"></i></button>
+          </div>
+          <div class="triage" aria-label="Lọc nhanh kết quả rà G1">
+            <button data-mark="pending" aria-pressed="false"><b>—</b>Chưa rà</button>
+            <button data-mark="flag" aria-pressed="false"><b>—</b>Cần kiểm tra</button>
+            <button data-mark="reject" aria-pressed="false"><b>—</b>Báo nhầm</button>
+          </div>
+          <div class="region-heading">
+            <h2><button id="collapse" aria-controls="region-panel" aria-expanded="true">Vùng phát hiện <span id="count" aria-live="polite"></span><i data-i="chevron-down"></i></button></h2>
+            <div class="region-tools">
+              <label class="ic" title="Sắp xếp vùng"><i data-i="sort"></i><select id="sort" aria-label="Sắp xếp vùng"><option value="group">Theo nhóm</option><option value="confidence">Độ tin cậy giảm dần</option><option value="position">Từ trên xuống</option><option value="id">Theo số khung</option></select></label>
+              <button id="filters" class="ic" aria-label="Bộ lọc chi tiết" title="Bộ lọc chi tiết" aria-haspopup="dialog"><i data-i="sliders"></i></button>
+            </div>
+          </div>
+          <div id="region-panel">
+            <div class="class-tabs" data-groups role="group" aria-label="Lọc nhiều nhóm"></div>
+            <div class="list-scroll" tabindex="-1">
+              <p id="list-message" role="status"></p>
+              <ol id="detections" aria-label="Khung dự đoán"></ol>
+            </div>
+          </div>
+          <div class="review-tray">
+            <div class="review-head">
+              <span id="review-title"></span>
+              <div><button class="ic" id="prev" title="Khung trước" aria-label="Khung trước"><i data-i="prev"></i></button><button class="ic" id="next" title="Khung sau" aria-label="Khung sau"><i data-i="next"></i></button></div>
+            </div>
+            <div id="decisions" hidden>
+              <button class="btn" id="flag"><i data-i="flag"></i>Cần kiểm tra</button>
+              <button class="btn" id="reject"><i data-i="close"></i>Báo nhầm</button>
+              <button class="btn" id="undo"><i data-i="undo"></i>Hoàn tác</button>
+            </div>
+          </div>
+        </aside>
+        <div class="statusline">
+          <div class="engine-info"><i data-i="cpu"></i><b id="active-engine"></b><div class="model-meta"><span id="threshold"></span><span id="timing"></span></div></div>
+          <a href="#so-sanh" id="profile-link" title="Đối chiếu kết quả của mô hình trên tập test"><i data-i="chart"></i>So với baseline</a>
+          <span id="progress" class="sr-only" aria-live="polite"></span>
+          <a href="#doi-chieu-anh">Đối chiếu mô hình <i data-i="next"></i></a>
+        </div>
+      </section>
+      <section id="compare" hidden aria-label="So sánh trên cùng ảnh">
+        <div class="panel compare-controls">
+          <div class="comp-row">
+            <div id="layout-switch" class="seg" role="group" aria-label="Chế độ đối chiếu">
+              <button data-mode="pair"><i data-i="compare"></i>Song song</button>
+              <button data-mode="ab"><i data-i="swap"></i>A/B</button>
+              <button data-mode="all"><i data-i="grid"></i>Tất cả</button>
+            </div>
+            <button id="comp-settings" class="ic" aria-label="Chọn mô hình và bộ lọc" aria-expanded="false" aria-controls="comp-choices comp-filters"><i data-i="sliders"></i></button>
+            <div id="comp-choices" class="pair-choices">
+              <label>A<select id="model-a" aria-label="Mô hình A"></select></label>
+              <label>B<select id="model-b" aria-label="Mô hình B"></select></label>
+            </div>
+            <div data-zoom class="zoom-tools"></div>
+          </div>
+          <div id="comp-filters" class="comp-row filters">
+            <div data-groups class="class-tabs" role="group" aria-label="Lọc các mô hình theo nhóm"></div>
+            <div class="layers"><button class="layer" data-predictions aria-pressed="true"><i data-i="eye"></i>Dự đoán</button><button class="layer" data-reference aria-pressed="false" hidden><span class="dashed"></span>Nhãn tham chiếu</button></div>
+          </div>
+        </div>
+        <div class="comp-info"><b id="comp-source"></b><span data-reference-info hidden></span><span id="comp-status" role="status"></span></div>
+        <div id="ab-switch" class="seg" hidden></div>
+        <div id="comp-grid"></div>
+        <div class="mobile-zoom zoom-tools" data-zoom></div>
+        <section class="panel focus-panel">
+          <div class="focus-title"><h2>So cùng vị trí</h2><span id="coords"></span><button id="clear-point" class="link">Bỏ chọn</button></div>
+          <p id="focus-guide">Chọn một khung hoặc chạm vào ảnh để soi cùng vị trí trên các mô hình.</p>
+          <div id="crops"></div>
+        </section>
+        <p class="explain">Thời gian là của lượt chạy trên ảnh này, có thể gồm bước làm nóng. Nhiều khung có thể trùng vị trí. <a href="#so-sanh">Xem kết quả trên cả tập test</a></p>
+      </section>
+    </div>
+    <section id="history" class="shell" aria-label="Lịch sử kiểm tra" hidden></section>
+    <section id="experiments" hidden aria-label="Kết quả thực nghiệm"></section>
+  </main>
+  <dialog id="gallery" aria-labelledby="gallery-title">
+    <div class="dialog-header"><h2 id="gallery-title">Ảnh mẫu Policenta</h2><button class="ic" data-close aria-label="Đóng thư viện"><i data-i="close"></i></button></div>
+    <div class="search"><i data-i="search"></i><input id="search" type="search" autocomplete="off" maxlength="80" aria-label="Tìm ảnh mẫu theo mã hoặc tên" placeholder="Tìm mã hoặc tên ảnh, ví dụ P087"></div>
+    <div id="samples"></div>
+    <div class="pager"><span id="sample-summary" role="status"></span><button class="ic" id="sample-prev" aria-label="Trang trước"><i data-i="prev"></i></button><b id="pages"></b><button class="ic" id="sample-next" aria-label="Trang sau"><i data-i="next"></i></button></div>
+  </dialog>
+  <dialog id="filter-dialog" aria-labelledby="filter-title">
+    <div class="dialog-header"><h2 id="filter-title">Lọc khung dự đoán</h2><button class="ic" data-close aria-label="Đóng bộ lọc"><i data-i="close"></i></button></div>
+    <div id="expanded-groups" role="group" aria-label="Nhóm cần xem"></div>
+    <label class="field">Trạng thái G1<select id="review-filter"><option value="all">Tất cả trạng thái</option><option value="pending">G1 chưa rà</option><option value="flag">G1 cần kiểm tra</option><option value="reject">G1 báo nhầm</option></select></label>
+    <div class="dialog-actions"><button class="btn" id="reset">Đặt lại</button><button class="btn primary" data-close>Xem kết quả</button></div>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-header"><h2 id="guide-title">Hướng dẫn kiểm tra</h2><button class="ic" data-close aria-label="Đóng hướng dẫn"><i data-i="close"></i></button></div>
+    <div class="guide-text">
+      <p>Chọn trực tiếp một trong các mô hình để phân tích ảnh. Trên màn hình rộng, đổi nhanh ảnh mẫu ở dưới ảnh kệ. Khung sáng cho biết ảnh và mô hình đang xem.</p>
+      <p>Chọn <b>So với baseline</b> để xem mô hình đang dùng trên tập test. Trong Kết quả thực nghiệm, chọn <b>Cách đọc</b> để xem công thức và ví dụ. Mục Ngưỡng và lỗi cho phép mở lại một ca validation.</p>
+      <p>Nút tải dưới ảnh xuất CSV cho tất cả dự đoán của mô hình đang xem, kể cả các nhóm bị ẩn. Tọa độ tính bằng pixel trên ảnh đã xoay đúng chiều. Bộ lọc chỉ thay đổi các khung đang xem.</p>
+      <p>Chọn ảnh mẫu hoặc kéo ảnh kệ vào trang. Dùng JPG, PNG hoặc WebP tĩnh, tối đa 12 MiB và 24 triệu pixel. Mỗi cạnh từ 32 px. Nếu máy lưu HEIC, hãy chuyển sang JPG trước khi chọn. Hãy kiểm tra góc chụp, độ mờ và vật che trước khi rà.</p>
+      <p>Trong Đối chiếu mô hình, dùng nút tùy chỉnh để chọn cặp mô hình trên điện thoại. Chạm vào ảnh để xem cùng vị trí, bấm A hoặc B để đổi nhanh.</p>
+      <p>Bấm <b>Rà G1</b> để đi đến vùng trống chưa rà. Chọn một trạng thái trong bảng Rà soát G1 để lọc, bấm lại để xem tất cả. Bạn cũng có thể chọn khung trên ảnh hoặc trong danh sách. Phần trăm cạnh từng khung là độ tin cậy của dự đoán. Nhiều khung có thể cùng chỉ vào một vị trí. Chỉ G1 cho phép đánh dấu. Các thay đổi chỉ có trong phiên cho đến khi bạn chọn <b>Lưu lượt kiểm tra</b>. Ảnh và kết quả đã lưu nằm trên máy chạy ứng dụng. Vào <b>Lịch sử</b> để xem, in, đối chiếu hai lượt cùng kệ hoặc xóa từng lượt.</p>
+      <p>Đường liền là dự đoán. Đường đứt là nhãn tham chiếu từ Void gốc trên ảnh mẫu. Gạch chéo chỉ vùng bỏ qua khi chấm.</p>
+      <p>Kệ có thể còn vùng trống chưa được phát hiện. Hãy tự kiểm tra phần bị che hoặc chói. Mô hình không xác định tồn kho hay hàng đặt sai vị trí.</p>
+      <dl><dt>Ảnh gốc</dt><dd>Giữ <kbd>Space</kbd></dd><dt>Phóng to, thu nhỏ</dt><dd><kbd>+</kbd> <kbd>−</kbd> hoặc chụm hai ngón</dd><dt>Vừa khung</dt><dd><kbd>Home</kbd></dd><dt>Toàn màn hình</dt><dd><kbd>F</kbd> · <kbd>Esc</kbd> để thoát</dd><dt>Chuyển mô hình đối chiếu</dt><dd><kbd>A</kbd> hoặc <kbd>B</kbd></dd></dl>
+    </div>
+  </dialog>
+  <div id="drop-hint" hidden>Thả ảnh kệ để phân tích</div>
+  <noscript>Bật JavaScript để kiểm tra ảnh kệ.</noscript>
+</body>
+</html>

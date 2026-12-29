@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "dataset_version": "public_v0",
+  "status": "locked",
+  "source_id": "policenta_empty_shelf_v15",
+  "source_url": "https://universe.roboflow.com/policenta/empty-shelf-detection/dataset/15",
+  "license_declared_in_export": "CC BY 4.0",
+  "source_zip_sha256": "34a294839f612dc89cb1c4769808c6584ba9f7d04998f44439a2c961d4beda54",
+  "class_mapping": {
+    "source_id": 0,
+    "source_name": "Void",
+    "target_id": 0,
+    "target_name": "empty_space",
+    "scope": "Chỉ các khung được duyệt trong bản đóng gói"
+  },
+  "split_policy": "source_split",
+  "splits": {
+    "train": {
+      "images": 23,
+      "positive": 17,
+      "negative": 6,
+      "boxes": 35
+    },
+    "val": {
+      "images": 17,
+      "positive": 15,
+      "negative": 2,
+      "boxes": 41
+    },
+    "test": {
+      "images": 20,
+      "positive": 18,
+      "negative": 2,
+      "boxes": 50
+    }
+  },
+  "preview_images": 65,
+  "retained_images": 60,
+  "reviewed_scene_groups": [
+    {
+      "group_id": "PV0-G01",
+      "retain": "9e8cf1163c52a8c892944edd",
+      "exclude": [
+        "3ad5a1403dfd21ce64235e7c",
+        "42f921e6379979b9fbca9ac3"
+      ],
+      "reason": "Hai góc validation chồng lấn rõ. Ảnh test có đoạn kệ liền kề với dãy chai xịt và chai nhãn cam tương tự. Giữ ảnh test làm đại diện để giảm nguy cơ chéo tập.",
+      "evidence": "overlays/group_PV0-G01.jpg"
+    },
+    {
+      "group_id": "PV0-G02",
+      "retain": "1b0d6dcc51bd70a761830bc5",
+      "exclude": [
+        "0b79157d02706bac0d96f671",
+        "4cd568aa9ca9bbfe29bf4438"
+      ],
+      "reason": "Các góc có dãy sản phẩm chăm sóc chân và mép kệ xanh chồng lấn. Giữ ảnh validation đã duyệt và tạm gác các góc liên quan.",
+      "evidence": "overlays/group_PV0-G02.jpg"
+    },
+    {
+      "group_id": "PV0-G03",
+      "retain": "2a7d92566d569b6f85cccc2c",
+      "exclude": [
+        "58fb52dc4275f1e7c4486922",
+        "07bf85a149e25f00f29a7d93"
+      ],
+      "reason": "Các ảnh có nhiều dãy chai xịt và gói tạo hương ở vị trí tương tự. Giữ một ảnh test để tránh tính nhiều góc chụp như các cảnh độc lập.",
+      "evidence": "overlays/group_PV0-G03.jpg"
+    },
+    {
+      "group_id": "PV0-G04",
+      "retain": "61d4e8e1e795f2760c1a091b",
+      "exclude": [
+        "3f67c74158d95730558b3123",
+        "6994d1b61a9e0780af722dcb"
+      ],
+      "reason": "Dãy sản phẩm khử mùi nam, hộp đỏ trắng và thẻ giá có bố cục chồng lấn. Giữ một ảnh test làm đại diện.",
+      "evidence": "overlays/group_PV0-G04.jpg"
+    }
+  ],
+  "protected_test_group_DG001": [
+    "1f3eca0711753dfcbe19af08",
+    "5ac3fde6479f01c04ea1fec6",
+    "bea2a3ec746cd23e945a4c5b"
+  ],
+  "existing_pending_scene_candidates": [
+    {
+      "image_id": "4505f0d45acb6c0e63244dd2",
+      "linked_approved_ids": [
+        "01a969e6d820dc1d6dac618e"
+      ],
+      "evidence_path": "data/working/label_review/public_review_001/evidence/policenta_void_batch_005_shelf_check.jpg",
+      "reason": "Codex phát hiện bố cục các tầng tương tự ảnh train 01a969e6d820dc1d6dac618e. Cụm hàng bên hông và bảng giá khác nhau nên chưa xác nhận cùng kệ. Tạm gác khi rà lô 5."
+    },
+    {
+      "image_id": "6994d1b61a9e0780af722dcb",
+      "linked_approved_ids": [
+        "3f67c74158d95730558b3123"
+      ],
+      "evidence_path": "outputs/audits/policenta_v15_20261204T135612Z_777c7ec0/overlays/test/6994d1b61a9e0780af722dcb.jpg",
+      "reason": "Codex phát hiện dãy sản phẩm và bảng giá tương tự ảnh test 3f67c74158d95730558b3123 đã duyệt. Có thể là góc chụp khác của cùng kệ. Tạm gác để tránh tính trùng trong test."
+    },
+    {
+      "image_id": "07bf85a149e25f00f29a7d93",
+      "linked_approved_ids": [
+        "2a7d92566d569b6f85cccc2c"
+      ],
+      "evidence_path": "outputs/audits/policenta_v15_20261204T135612Z_777c7ec0/overlays/train/07bf85a149e25f00f29a7d93.jpg",
+      "reason": "Ứng viên train có dãy sản phẩm và cách bày tương tự ảnh test 2a7d92566d569b6f85cccc2c. Tạm gác khỏi lô 5 để đối chiếu khả năng cùng cảnh."
+    },
+    {
+      "image_id": "0f2b6dcfede56a1b7ccbdd54",
+      "linked_approved_ids": [
+        "341e61861959e2fb719a44ed"
+      ],
+      "evidence_path": "outputs/audits/policenta_v15_20261204T135612Z_777c7ec0/overlays/train/0f2b6dcfede56a1b7ccbdd54.jpg",
+      "reason": "Codex nghi là góc chụp khác của kệ trong ảnh 341e61861959e2fb719a44ed vì thứ tự sản phẩm và các tầng dầu gội trùng bố cục. Tạm gác khỏi lô 8 để đối chiếu."
+    },
+    {
+      "image_id": "4cd568aa9ca9bbfe29bf4438",
+      "linked_approved_ids": [
+        "1b0d6dcc51bd70a761830bc5"
+      ],
+      "evidence_path": "outputs/audits/policenta_v15_20261204T135612Z_777c7ec0/overlays/val/4cd568aa9ca9bbfe29bf4438.jpg",
+      "reason": "Codex nghi là góc chụp khác của kệ trong ảnh 1b0d6dcc51bd70a761830bc5 vì dãy bao bì Scholl và khay kệ xanh trùng bố cục. Tạm gác khỏi lô 8 để đối chiếu."
+    }
+  ],
+  "input_sha256": {
+    "data/working/label_review/public_review_001/review_queue.csv": "9edac6e2deb69f5d80b1bdbe23d50004eb3dcdd0b8736b24c0232128384024e7",
+    "data/working/label_review/public_review_001/review_log.csv": "d3776657c227e3e4bd0d0a9171f65898fb354146d0bd4b8d28420919e83520d6",
+    "data/working/label_review/public_review_001/labeling_rules.md": "51d6d2e1382868c9a18cdb56041c42ab3d9778cce1f3f447e899c787fe9933f8",
+    "data/provenance/policenta_v15.source.json": "337feabdd97242c45cd03b60ecd63f27d514628cbe58b69cbd1bc65df57844a4",
+    "outputs/audits/duplicate_check_20261204T165940Z_7709e8/matches.csv": "a8fa9c601a4f696319e7ed117c8835e58726da65a32e95146170c95398275a7b",
+    "data/working/label_review/public_review_001/public_v0_preview.json": "ea6e5d7abbb907386338db514928ce812222872e601885c26a4aae3d5feb9d40",
+    "data/manifests/public_v0.selection.json": "50d08e57b11b9020ac797cee0d4321ada43423be0411a9a99144c9cd480ee6c6"
+  },
+  "metadata_sha256": {
+    "manifest.csv": "b1bdb21a84dbe17c25d445c855d92274c794006970efd9a675de96fed9712547",
+    "data.yaml": "8238ff13aa1423eb0d3de6bed20b8fe08a4ac52808d348601362a27a7c497428",
+    "dataset_card.md": "5d7eb9574b4b9c0afde95015922313d98f0cc5615b76ea178324c9d6e16f5d5f",
+    "overlays/group_PV0-G01.jpg": "9de61331bfbd76518ba8926541674537292ef3c3e2c36ae8741571ff4e123466",
+    "overlays/group_PV0-G02.jpg": "4678d20226ef05ef71bc3833a1426109d0f8d0ce5a9f03097ac80d27c5ab69c0",
+    "overlays/group_PV0-G03.jpg": "5fdb2ced6dbfacfae4fb5a3007a74d00678985d630e89ff8dfbca3620640841a",
+    "overlays/group_PV0-G04.jpg": "339d5503f2e83298f79efe4b97a2978caa5e8387d2e72368fbefb621dda3eaf7",
+    "overlays/test.jpg": "f28dc94ecafe9c596a7c0bf4f5672045cf1b388ec8ddf524780484ade6428e0a",
+    "overlays/train.jpg": "b8a872615a4aac06642ec7f161fc0ff76ece0445481fd4a19bfb68ce614d97b9",
+    "overlays/val.jpg": "6f7f7ab0d6780acdbc1a1137b3cb6eb53ab4fb49445d83cd79ac43e45bc615ba"
+  }
+}

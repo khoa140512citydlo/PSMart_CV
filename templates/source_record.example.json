@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "example_only": true,
+  "source_id": "policenta_empty_shelf_v15",
+  "publisher": "Policenta",
+  "project_url": "https://universe.roboflow.com/policenta/empty-shelf-detection",
+  "version_url": "https://universe.roboflow.com/policenta/empty-shelf-detection/dataset/15",
+  "version_id": 15,
+  "version_display_name": "Version 13 1050 img no augmentation",
+  "license_as_listed": "CC BY 4.0",
+  "web_information_checked_on": "2026-12-04",
+  "published_metadata": {
+    "image_count": 1050,
+    "split_counts": {"train": 731, "val": 207, "test": 112},
+    "auto_orient": true,
+    "resize": "stretch_to_416x416",
+    "augmentations": "none",
+    "project_class_names": ["Empty-space", "'"]
+  },
+  "download_record": {
+    "downloaded_at": null,
+    "export_format": null,
+    "relative_zip_path": null,
+    "zip_sha256": null,
+    "relative_export_directory": null
+  },
+  "observed_export": {
+    "verified": false,
+    "image_count": null,
+    "split_counts": null,
+    "class_id_to_name": null,
+    "source_readme_paths": [],
+    "audit_report_path": null
+  },
+  "derived_dataset": {
+    "version": null,
+    "class_mapping_decision_path": null,
+    "annotation_policy_version": null,
+    "manifest_path": null,
+    "changes_log_path": null
+  },
+  "notes": "Template only. Published metadata is not an audit result. Fill download and observed fields from real files; preserve source attribution and record modifications."
+}

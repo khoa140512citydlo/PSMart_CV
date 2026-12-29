@@ -1,0 +1,10 @@
+{
+  "source": "retail_shelf_v2",
+  "decision": "confirm_negative",
+  "approved_by": "user",
+  "approved_on": "2026-12-11",
+  "statement": "oke bỏ vào đi, thống kê lại cho tôi bộ dữ liệu tổng có bao nhiêu ảnh rồi, mỗi bộ con có bao nhiêu ảnh",
+  "candidate_ledger": "data/working/label_review/retail_v2_negative_review_001/negative_candidates.csv",
+  "candidate_ledger_sha256": "1ec7b0be81465e5baf7b3340884891eb05dbe1fea85b235ac6a2e3b97732b4ce",
+  "source_splits": {"train": 35, "val": 10, "test": 6}
+}

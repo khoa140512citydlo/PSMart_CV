@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "example_only": false,
+  "source_id": "retail_shelf_v2",
+  "publisher": "retailshelfobjectdetection",
+  "project_url": "https://universe.roboflow.com/retailshelfobjectdetection/retail-shelf-object-detection",
+  "version_url": "https://universe.roboflow.com/retailshelfobjectdetection/retail-shelf-object-detection/dataset/2",
+  "version_id": 2,
+  "version_display_name": "Test Tommy version",
+  "license_as_listed": "Public Domain",
+  "web_information_checked_on": "2026-12-11",
+  "published_metadata": {
+    "image_count": 1148,
+    "split_counts": {
+      "train": 804,
+      "val": 230,
+      "test": 114
+    },
+    "auto_orient": true,
+    "resize": "stretch_to_640x640",
+    "augmentations": "none"
+  },
+  "download_record": {
+    "downloaded_at": null,
+    "export_format": "YOLO detection structure",
+    "relative_zip_path": "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8.zip",
+    "zip_sha256": "b016d999a5b006c22053ba765e1775f69bbee77573c9e4fd067780c872367f61",
+    "relative_export_directory": "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8",
+    "archive_linkage": "verified_by_member_sha256",
+    "archive_verified_entry_count": 2299,
+    "download_date_evidence": "Actual user download date not confirmed."
+  },
+  "observed_export": {
+    "verified": true,
+    "image_count": 1148,
+    "split_counts": {
+      "train": 804,
+      "val": 230,
+      "test": 114
+    },
+    "class_id_to_name": {
+      "0": "empty",
+      "1": "object"
+    },
+    "source_readme_paths": [
+      "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8/README.dataset.txt",
+      "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8/README.roboflow.txt"
+    ],
+    "audit_report_path": "outputs/audits/retail_shelf_v2_20261210T201707Z_ad983fa5/report.json",
+    "source_license_paths": [],
+    "source_yaml_path": "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8/data.yaml",
+    "source_identity": {
+      "status": "declared_metadata_matches_target",
+      "authenticated": false,
+      "roboflow_yaml_metadata": {
+        "workspace": "retailshelfobjectdetection",
+        "project": "retail-shelf-object-detection",
+        "version": 2,
+        "license": "Public Domain",
+        "url": "https://universe.roboflow.com/retailshelfobjectdetection/retail-shelf-object-detection/dataset/2"
+      }
+    },
+    "license_evidence": {
+      "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8/data.yaml": "Public Domain",
+      "data/raw/public/retail_shelf_v2/retail-shelf-object-detection.v2-test-tommy-version.yolov8/README.dataset.txt": "Public Domain"
+    },
+    "candidate_assessment_path": "outputs/audits/retail_shelf_v2_20261210T201707Z_ad983fa5/assessment.md",
+    "source_annotation_screen": {
+      "splits": {
+        "train": {
+          "images": 804,
+          "empty_labeled_images": 668,
+          "object_only_images": 136,
+          "empty_boxes": 3418,
+          "empty_polygons": 206,
+          "polygon_images": 94,
+          "polygon_only_empty_images": 14,
+          "object_boxes": 117398,
+          "cross_linked": 80,
+          "cross_unlinked_with_empty": 605,
+          "cross_unlinked_object_only": 119
+        },
+        "val": {
+          "images": 230,
+          "empty_labeled_images": 202,
+          "object_only_images": 28,
+          "empty_boxes": 1104,
+          "empty_polygons": 53,
+          "polygon_images": 23,
+          "polygon_only_empty_images": 5,
+          "object_boxes": 36016,
+          "cross_linked": 18,
+          "cross_unlinked_with_empty": 184,
+          "cross_unlinked_object_only": 28
+        },
+        "test": {
+          "images": 114,
+          "empty_labeled_images": 90,
+          "object_only_images": 24,
+          "empty_boxes": 503,
+          "empty_polygons": 7,
+          "polygon_images": 6,
+          "polygon_only_empty_images": 1,
+          "object_boxes": 17027,
+          "cross_linked": 90,
+          "cross_unlinked_with_empty": 13,
+          "cross_unlinked_object_only": 11
+        }
+      },
+      "cross_new_files": 188,
+      "new_train_val_to_locked_test": 11,
+      "new_test_to_existing_train_val": 80
+    }
+  },
+  "derived_dataset": {
+    "version": null,
+    "class_mapping_decision_path": null,
+    "annotation_policy_version": null,
+    "manifest_path": null,
+    "changes_log_path": null
+  },
+  "notes": "Candidate only. The export license is as declared by the publisher. Source class 0 includes both boxes and polygons. Selected visual samples have gaps labeled differently from the project policy. The audit did not map source labels into an approved dataset."
+}

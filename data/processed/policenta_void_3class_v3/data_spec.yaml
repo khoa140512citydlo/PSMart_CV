@@ -1,0 +1,11 @@
+path: D:/PSMart_CV/data/processed/policenta_void_3class_v3
+train: images/train
+val: images/val
+test: images/test
+nc: 3
+names:
+  0: G1 Trống thật
+  1: G2 Hở giữa
+  2: G3 Hở trên
+annotation_scope: original_source_void_only
+ignore_regions: ignore_regions.json

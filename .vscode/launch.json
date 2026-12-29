@@ -1,0 +1,63 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "PSMart: Kiểm tra môi trường",
+      "module": "src.psmart.check_environment",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "SHELF_PROJECT_ROOT": "${workspaceFolder}",
+        "PYTHONNOUSERSITE": "1",
+        "PIP_REQUIRE_VIRTUALENV": "true",
+        "PIP_CACHE_DIR": "${workspaceFolder}\\.cache\\pip",
+        "TORCH_HOME": "${workspaceFolder}\\.cache\\torch",
+        "HF_HOME": "${workspaceFolder}\\.cache\\huggingface",
+        "HF_HUB_CACHE": "${workspaceFolder}\\.cache\\huggingface\\hub",
+        "HF_DATASETS_CACHE": "${workspaceFolder}\\.cache\\huggingface\\datasets",
+        "HF_ASSETS_CACHE": "${workspaceFolder}\\.cache\\huggingface\\assets",
+        "YOLO_CONFIG_DIR": "${workspaceFolder}\\.config\\ultralytics",
+        "MPLCONFIGDIR": "${workspaceFolder}\\.config\\matplotlib",
+        "TMPDIR": "${workspaceFolder}\\.cache\\tmp",
+        "TEMP": "${workspaceFolder}\\.cache\\tmp",
+        "TMP": "${workspaceFolder}\\.cache\\tmp",
+        "PIP_CONFIG_FILE": "nul",
+        "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+        "HF_XET_CACHE": "${workspaceFolder}\\.cache\\huggingface\\xet",
+        "HF_TOKEN_PATH": "${workspaceFolder}\\.cache\\huggingface\\token"
+      }
+    },
+    {
+      "name": "PSMart: Audit Policenta v15",
+      "module": "src.psmart.audit",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "SHELF_PROJECT_ROOT": "${workspaceFolder}",
+        "PYTHONNOUSERSITE": "1",
+        "PIP_REQUIRE_VIRTUALENV": "true",
+        "PIP_CACHE_DIR": "${workspaceFolder}\\.cache\\pip",
+        "TORCH_HOME": "${workspaceFolder}\\.cache\\torch",
+        "HF_HOME": "${workspaceFolder}\\.cache\\huggingface",
+        "HF_HUB_CACHE": "${workspaceFolder}\\.cache\\huggingface\\hub",
+        "HF_DATASETS_CACHE": "${workspaceFolder}\\.cache\\huggingface\\datasets",
+        "HF_ASSETS_CACHE": "${workspaceFolder}\\.cache\\huggingface\\assets",
+        "YOLO_CONFIG_DIR": "${workspaceFolder}\\.config\\ultralytics",
+        "MPLCONFIGDIR": "${workspaceFolder}\\.config\\matplotlib",
+        "TMPDIR": "${workspaceFolder}\\.cache\\tmp",
+        "TEMP": "${workspaceFolder}\\.cache\\tmp",
+        "TMP": "${workspaceFolder}\\.cache\\tmp",
+        "PIP_CONFIG_FILE": "nul",
+        "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+        "HF_XET_CACHE": "${workspaceFolder}\\.cache\\huggingface\\xet",
+        "HF_TOKEN_PATH": "${workspaceFolder}\\.cache\\huggingface\\token"
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "dataset_version": "public_v1",
+  "status": "locked",
+  "split_policy": "grouped_balance_fyp_and_minimize_parent_moves",
+  "splits": {
+    "train": {
+      "images": 749,
+      "positive": 696,
+      "negative": 53,
+      "boxes": 2685
+    },
+    "val": {
+      "images": 214,
+      "positive": 192,
+      "negative": 22,
+      "boxes": 738
+    },
+    "test": {
+      "images": 20,
+      "positive": 18,
+      "negative": 2,
+      "boxes": 50
+    }
+  },
+  "development_candidates": 1243,
+  "development_exclusions": {
+    "test_scene_candidate": 279,
+    "same_photo_variant": 1
+  },
+  "split_sources": {
+    "train": {
+      "fyp_v4": 67,
+      "policenta_v15": 682
+    },
+    "val": {
+      "policenta_v15": 197,
+      "fyp_v4": 17
+    },
+    "test": {
+      "policenta_v15": 20
+    }
+  },
+  "policenta_parent_split_changes": 2,
+  "input_sha256": {
+    "data/processed/policenta_approved/v002/lock.json": "51813fc24a81ab93c15e7040377b66693eea8c153e536e70c83375ad01fe1424",
+    "data/processed/fyp_approved/v001/lock.json": "68295b080dd5cfdcd59c9a3ae88dd5483524a6133ed13dd946b123aa4dd54e4b",
+    "data/processed/public_v0/lock.json": "323b34f7c9956816adf53b9e138d1c9ee0b33c62ff39dd02f29feaf6d4d1c1b1",
+    "outputs/audits/duplicate_check_20261204T165940Z_7709e8/matches.csv": "a8fa9c601a4f696319e7ed117c8835e58726da65a32e95146170c95398275a7b",
+    "data/manifests/public_v1.scene_audit.json": "46a4ccbf5de2333297830f1fb052f8b90e534efd574eb39020520eaf218a4d5b",
+    "data/working/label_review/relabel_001/fyp_review/annotations_003/test_links.json": "d050c47995afae2293301ac9485135181843dde36240c59107fb8d7645698cf3",
+    "data/working/label_review/relabel_001/fyp_review/annotations_003/tile_links.json": "565ec4498348e6f3341084a81dd331f237a79d5fe1b1c5a054feb7fbafdf7f12"
+  },
+  "metadata_sha256": {
+    "data.yaml": "28738631b31c5c12b090729b943a9d961873b284349b2ee4b8031f9c60c0c6d0",
+    "dataset_card.md": "27e893e401d54f05e76fc0aabcbba8c50125b9bf22ea2cb8752d68f11dc29014",
+    "group_links.csv": "d822ed2e5fa526f618ddf9c229488d52ac34adb85b92d599db253c8f4bbb4da0",
+    "manifest.csv": "adce60e54761926568e3315f5171cfed6658f8ad1d21e2ba215d6941e2d09650",
+    "split_plan.csv": "8231801dcfc2188243f4bf17d38f0df51c178b9c25a7407d8008a3145a0d91dd"
+  }
+}

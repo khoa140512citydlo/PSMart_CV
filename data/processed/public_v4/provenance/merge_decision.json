@@ -1,0 +1,11 @@
+{
+  "request": "đưa cả 3 bộ vào thành 1 bộ hoàn chỉnh luôn, chia rõ train valid test ra",
+  "sources": [
+    "policenta_v15",
+    "fyp_v4",
+    "retail_shelf_v2"
+  ],
+  "retail_label_policy": "Prefer visual decisions, then retain the bulk-approved source empty annotations for proposed groups 1 and 6.",
+  "retail_split_policy": "Use the eligible images in their original source splits after the duplicate audit.",
+  "test_policy": "Preserve the prior labeled test pairs and append eligible Retail source test images."
+}

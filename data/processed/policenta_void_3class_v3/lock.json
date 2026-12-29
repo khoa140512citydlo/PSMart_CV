@@ -1,0 +1,296 @@
+{
+  "dataset_version": "policenta_void_3class_v3",
+  "source": "policenta_v15",
+  "source_voids": 7057,
+  "status": "locked_partial_labels",
+  "class_names": [
+    "G1 Trống thật",
+    "G2 Hở giữa",
+    "G3 Hở trên"
+  ],
+  "splits": {
+    "train": {
+      "images": 682,
+      "source_voids": 4637,
+      "fully_ignored": 70,
+      "confirmed_negative": 0,
+      "eligible": 612,
+      "excluded_wrong": 23,
+      "ignore": 1631,
+      "G1": 1755,
+      "G2": 145,
+      "G3": 1083,
+      "narrow_g1": 864,
+      "groups": 618,
+      "sampling_groups": 616,
+      "ignore_reasons": {
+        "d": 654,
+        "l": 861,
+        "u": 116
+      },
+      "narrow_g1_ratio": 0.49230769230769234,
+      "short_edge_at_640": {
+        "G2": {
+          "min": 6.153846153846132,
+          "median": 16.153846153846132,
+          "max": 31.538461538461533,
+          "under32": 145
+        },
+        "G3": {
+          "min": 4.615384615384599,
+          "median": 21.538461538461533,
+          "max": 95.3846153846154,
+          "under32": 908
+        },
+        "G1": {
+          "min": 8.461538461538396,
+          "median": 32.307692307692264,
+          "max": 132.30769230769226,
+          "under32": 864
+        }
+      }
+    },
+    "val": {
+      "images": 197,
+      "source_voids": 1294,
+      "fully_ignored": 18,
+      "confirmed_negative": 0,
+      "eligible": 179,
+      "excluded_wrong": 5,
+      "ignore": 472,
+      "G1": 427,
+      "G2": 43,
+      "G3": 347,
+      "narrow_g1": 216,
+      "groups": 178,
+      "sampling_groups": 178,
+      "ignore_reasons": {
+        "d": 241,
+        "u": 31,
+        "l": 200
+      },
+      "narrow_g1_ratio": 0.5058548009367682,
+      "short_edge_at_640": {
+        "G3": {
+          "min": 8.461538461538396,
+          "median": 21.538461538461533,
+          "max": 58.46153846153847,
+          "under32": 300
+        },
+        "G1": {
+          "min": 11.538461538461569,
+          "median": 31.538461538461604,
+          "max": 104.6153846153846,
+          "under32": 216
+        },
+        "G2": {
+          "min": 6.153846153846132,
+          "median": 16.153846153846132,
+          "max": 23.076923076923066,
+          "under32": 43
+        }
+      }
+    },
+    "test": {
+      "images": 112,
+      "source_voids": 754,
+      "fully_ignored": 6,
+      "confirmed_negative": 0,
+      "eligible": 106,
+      "excluded_wrong": 3,
+      "ignore": 218,
+      "G1": 349,
+      "G2": 38,
+      "G3": 146,
+      "narrow_g1": 201,
+      "groups": 108,
+      "sampling_groups": 108,
+      "ignore_reasons": {
+        "u": 21,
+        "d": 69,
+        "l": 128
+      },
+      "narrow_g1_ratio": 0.5759312320916905,
+      "short_edge_at_640": {
+        "G1": {
+          "min": 9.230769230769234,
+          "median": 29.230769230769198,
+          "max": 85.38461538461536,
+          "under32": 201
+        },
+        "G3": {
+          "min": 5.38461538461533,
+          "median": 20.769230769230795,
+          "max": 77.69230769230768,
+          "under32": 128
+        },
+        "G2": {
+          "min": 6.153846153846132,
+          "median": 15.0,
+          "max": 23.846153846153868,
+          "under32": 38
+        }
+      }
+    },
+    "test_related": {
+      "images": 54,
+      "source_voids": 372,
+      "fully_ignored": 4,
+      "confirmed_negative": 0,
+      "eligible": 0,
+      "excluded_wrong": 8,
+      "ignore": 84,
+      "G1": 176,
+      "G2": 10,
+      "G3": 94,
+      "narrow_g1": 107,
+      "groups": null,
+      "sampling_groups": null,
+      "ignore_reasons": {
+        "l": 44,
+        "d": 33,
+        "u": 7
+      },
+      "narrow_g1_ratio": 0.6079545454545454,
+      "short_edge_at_640": {
+        "G1": {
+          "min": 13.846153846153868,
+          "median": 30.0,
+          "max": 75.38461538461539,
+          "under32": 107
+        },
+        "G3": {
+          "min": 8.461538461538467,
+          "median": 18.461538461538467,
+          "max": 67.69230769230771,
+          "under32": 80
+        },
+        "G2": {
+          "min": 6.923076923076934,
+          "median": 14.999999999999964,
+          "max": 21.538461538461533,
+          "under32": 10
+        }
+      }
+    }
+  },
+  "input_sha256": {
+    "data/processed/policenta_void_g1_g5_v2/lock.json": "c798f67a54e61280055b86268f2281027fef359d6a87823e0306994bc49cbed5",
+    "data/processed/policenta_void_g1_g5_v2/manifest.csv": "842b6f7407b6c39132b527fdaff9d6789b1a65ed7513253c497173f67ad068d1",
+    "data/processed/policenta_void_g1_g5_v2/nhan_theo_void.csv": "8b88b43148ea3c96b6416fa3b90feef5fa17329a70cc8ddb1bba80013fdccd4d",
+    "data/working/label_review/policenta_v3/sheets.json": "8e68a535fd9e1a617cfbbe50b9ef2938aa0b64fe425acd6c8f272e595d526925",
+    "data/working/label_review/policenta_v3/rules.md": "00b7faca6e5a2fc888118ecc7f84144d8881b326ba9cf898df56005c3f3698bc",
+    "data/working/label_review/policenta_v3/adjudication.json": "ea86e6180ad85a48e762b8dfff214f877e141f2872d63030238ba25a9c8e239c",
+    "data/working/label_review/policenta_v3/blind_a/001.json": "46c43889c1da1307790afa542468a49e6eb91d7dcef5892e92d3dae418a5fe41",
+    "data/working/label_review/policenta_v3/blind_a/011.json": "0e579c346c4a12c379866c65414f8248f3cbd3e6279188539cc0e49aede154bc",
+    "data/working/label_review/policenta_v3/blind_a/021.json": "b7d73764f2f2f1e681f39ade2a7a150bbe45ce5b89f02ef54f5bab792afc0107",
+    "data/working/label_review/policenta_v3/blind_a/031.json": "512ba86aa7dfcadaff66f1570ae3954cb7eed30fd68f08b380f4a486b60c3d56",
+    "data/working/label_review/policenta_v3/blind_a/041.json": "f551b41065a4739ff8830d91da7670d4750654ff9953a7dee0a8d1fab5befae1",
+    "data/working/label_review/policenta_v3/blind_a/051.json": "ff5bf629e9762491bdde24a3da13e71a9a081c07187fece8d1344971e5ac4673",
+    "data/working/label_review/policenta_v3/blind_a/061.json": "726f2ef45a564afb7858d155a3e38a0e5b850b10b4074353e70bf8827fe274a9",
+    "data/working/label_review/policenta_v3/blind_a/071.json": "9a332967fdc5876dc8ce26bfdd54ea81b54071966ecc6e7dbfb7505a14f7806f",
+    "data/working/label_review/policenta_v3/blind_a/081.json": "8a609fd9d1da23b96a17117b92ee8ff04c8de51ec5091f16a6170f766c0a9b13",
+    "data/working/label_review/policenta_v3/blind_a/091.json": "610e6d718dab22a0f3438ec25af5f82afaa779860cc37a83fd447fdfaa1429ca",
+    "data/working/label_review/policenta_v3/blind_a/101.json": "b3faa6c7273668e7d101b2a34b64adec4a3f075cf45eba68db56ea6ecefb4e24",
+    "data/working/label_review/policenta_v3/blind_a/111.json": "cf3ddfab4ec36a39aabe3136fe00d1eb10c1f8dd196882d69dee8ea0554d707a",
+    "data/working/label_review/policenta_v3/blind_a/121.json": "0942d1c27416c804dceea38243e4f20ce2955c49cc3d1a801220ee6c9a1b28d5",
+    "data/working/label_review/policenta_v3/blind_a/131.json": "5ded40dfd79a9d1f5aa17b1a21bb7347775dbffd83a1f7093684d4eb8d14b537",
+    "data/working/label_review/policenta_v3/blind_a/141.json": "fe9a4c40525bb818c0cd6e396087e902675adc54f3a47ea7695d480512371de8",
+    "data/working/label_review/policenta_v3/blind_a/151.json": "452d7afcb467a0089e191c64ad5ef48cd1bca28f56dc165cd329bde70ad541ce",
+    "data/working/label_review/policenta_v3/blind_a/161.json": "0dbc7abb7334545e586dc7144cdae6c556d597135bcbd4ef7936197b91248b77",
+    "data/working/label_review/policenta_v3/blind_a/171.json": "bf1fe39c18bb20b3a8c88aa5ec4ed81539f61570090b5c64d0c29de84bbca880",
+    "data/working/label_review/policenta_v3/blind_a/181.json": "3ffeaf62908c83dbba608a6cbf69a2d7edb95f81b61eff9bea48296b2f7d786f",
+    "data/working/label_review/policenta_v3/blind_a/191.json": "75a3cf2c59a37c821de3e965ef36f0ba398ef7fc396aa817e4cd4b2bba6236e2",
+    "data/working/label_review/policenta_v3/blind_a/201.json": "546fb5291a3107e79dd5fbeeef75ce607eef10fd972a07b8bc1a30c9b5b5d276",
+    "data/working/label_review/policenta_v3/blind_a/211.json": "73308213e9ac601786870455edd81ffc9bc7af3de56201a9a70e860bb1c56aa1",
+    "data/working/label_review/policenta_v3/blind_a/221.json": "5408336421beaf70bc4bc73cea33bddc9fd001f925fbe16a5a6d2c0b0a5d5831",
+    "data/working/label_review/policenta_v3/blind_a/231.json": "e96a47cce79f9f938c9842cb942e85b94b06e8d0a34334bb41d57d18e6a40bad",
+    "data/working/label_review/policenta_v3/blind_a/241.json": "d3947b06ff3bb182cf135c6e669381d8ed61af6e8363fd833f8162a156a00812",
+    "data/working/label_review/policenta_v3/blind_a/251.json": "4c519b9feb151ffea493ac97b41c524c24b8c307be15eb3f8ae490683a9a0cdc",
+    "data/working/label_review/policenta_v3/blind_a/261.json": "dfe5b46e8e515029ae9445835e1ab8fa64e2fe27ccff46c459967bbf3f6a6552",
+    "data/working/label_review/policenta_v3/blind_a/271.json": "8afe529879232892ac1b3fe2728af2382218b91cef713faecf02197829324c00",
+    "data/working/label_review/policenta_v3/blind_a/281.json": "25cb00ac71dd6bc323768e115a2f6396c1091fa6ac583b95730fcc381db869e0",
+    "data/working/label_review/policenta_v3/blind_b/291.json": "06ba51387196cb033aad2255de4f06fd974131dbf282422070013bb5481de6a9",
+    "data/working/label_review/policenta_v3/blind_b/301.json": "1fafa0f1c067bf5449c4e44b2e6a42e8df841bdf17059fd7864ae05634384ad1",
+    "data/working/label_review/policenta_v3/blind_b/311.json": "6a3ce0b3050331f618c1d1f5a53e28dcd5781272759a79e29813f229169ef817",
+    "data/working/label_review/policenta_v3/blind_b/321.json": "3f59de124e1244e168b1e72b864458f8cdfbc348f41387d3a7cfc9628c20780e",
+    "data/working/label_review/policenta_v3/blind_b/331.json": "f315cdee4188d0f8fe1ed8ef0f80e280e1d4f91d24d724c861948edc0ccf60df",
+    "data/working/label_review/policenta_v3/blind_b/341.json": "b49ef00190712a3186e862d5320a82f8881897a84f5ada00eff2b4fd4fa59973",
+    "data/working/label_review/policenta_v3/blind_b/351.json": "d6e87f7adc9df8ed3e652c34ac17f7cefc4ccb0d559aa54192299498089cb9ae",
+    "data/working/label_review/policenta_v3/blind_b/361.json": "3a7f5bd311715063f4d8239da332f4462b3466fcfeaf2972ddc73577d6ea41c0",
+    "data/working/label_review/policenta_v3/blind_b/371.json": "9f15a3631293db70cdc0600902ec27146f883ed87fec978e4b916a5d045d31cf",
+    "data/working/label_review/policenta_v3/blind_b/381.json": "8c17a56bdcffcda39599d0f716614eaa4f625788ee310d609455c394f6e18552",
+    "data/working/label_review/policenta_v3/blind_b/391.json": "26e899a1c133dc0b86d5ad4e9c4fbe95bfe76a39a08f651f43e948f8ebfcb282",
+    "data/working/label_review/policenta_v3/blind_b/401.json": "f8c65be646b29ab86a3ea7bb2216a1679ef820706b1f95603207e9a4152c6053",
+    "data/working/label_review/policenta_v3/blind_b/411.json": "42dbe40937957aec6cfeec9891ac8d258efed4c20c0176cbeae9e115d57e2470",
+    "data/working/label_review/policenta_v3/blind_b/421.json": "1e1da359f2f06feb598b2671b0a47455ee4d335e9d64b5ab77efcbe0dbe90a0e",
+    "data/working/label_review/policenta_v3/blind_b/431.json": "3e6bfcfa504aa751d797eb72e7c3db0012f20fd7c0e6400d8c944e0380e6de52",
+    "data/working/label_review/policenta_v3/blind_b/441.json": "d1c18b49327fd6791a7ba41a9110f76dd2e3d79f04731cdfd451ccb5ed042dd2",
+    "data/working/label_review/policenta_v3/blind_b/451.json": "b2bcb5e840d71007794b1da55f241aa50bc1f8589ef79a21d068b3129f5c0a15",
+    "data/working/label_review/policenta_v3/blind_b/461.json": "0a797aad4abdf488de389c02759fd0a07e551633af0d1b81ab3808db3dd40e3b",
+    "data/working/label_review/policenta_v3/blind_b/471.json": "bc93d5f91748da5ae835cabf0cb476579375789adde6ba29dea54e6f47d51867",
+    "data/working/label_review/policenta_v3/blind_b/481.json": "f74a6e50c185c033e60e2a9e2ba5c8359662c7fac9dc5ef263c2144e652f0331",
+    "data/working/label_review/policenta_v3/blind_b/491.json": "33ad21a58c8fd62e6ebb0f32c46981c6eb7a58c6bd619ccd130a973a2ebc7d3a",
+    "data/working/label_review/policenta_v3/blind_b/501.json": "2006c9322190859f0468993e9f0d93bf038d76c0105d0fcc5a47325771b63a3a",
+    "data/working/label_review/policenta_v3/blind_b/511.json": "0f8ef73cde44725eab5784afe598e1302a6c3a1e5d3d6c1dfe432240a6e9e140",
+    "data/working/label_review/policenta_v3/blind_b/521.json": "4940ca01c05c011dd96d6ee819567ed4e882891b5f6523abc39e756288df462f",
+    "data/working/label_review/policenta_v3/blind_b/531.json": "4ec6c9fa2bd26e58e66e4e3a045a64a09f669a5d5eb22b293ac5b4d1894ec566",
+    "data/working/label_review/policenta_v3/blind_b/541.json": "4d67e22b4ea0c061db57f759371ee097002873195572d2c4521758f8a2ceb7b7",
+    "data/working/label_review/policenta_v3/blind_b/551.json": "2950d0a69c5774742c504e3499886b36b05251d64ae1262fd0fe97cbb39a8366",
+    "data/working/label_review/policenta_v3/blind_b/561.json": "c19e017a95e745d583ead3aa7056adc3596f861bea290def582307d6a4884939",
+    "data/working/label_review/policenta_v3/blind_b/571.json": "a867315f378270e6b28276eb2ea15eb4826d2b3c4a01b6af9f0851468d58019a",
+    "data/working/label_review/policenta_v3/blind_c/581.json": "5f3c2385cc7590c5f68c4384ba48fbc9aa0dab447e3ef11e0eb90e1fe3470c45",
+    "data/working/label_review/policenta_v3/blind_c/591.json": "b414ab743b5ddafd34caaca29a65c0eda496a49288c64dcd9b4683decb6fdc1f",
+    "data/working/label_review/policenta_v3/blind_c/601.json": "c19b57c6aa8addd28f8509e75f2d8f83afd5980e7f224256651040aa342a86d2",
+    "data/working/label_review/policenta_v3/blind_c/611.json": "4551389417ad430ce3da90f0266369c4d5e0ea18eb9995337475f5458234c1e1",
+    "data/working/label_review/policenta_v3/blind_c/621.json": "e07aee914832aee88ff01cb89850915dae930ff3a175c239b631ae4124fa65ed",
+    "data/working/label_review/policenta_v3/blind_c/631.json": "cdbee1393142424fe3718c2643717a61cb51f773b60c84c1604e44766542f18b",
+    "data/working/label_review/policenta_v3/blind_c/641.json": "1a2943d5f57494fb0001ebdf80ba0af853dedb6fbc765be51bd7434a4fa2507c",
+    "data/working/label_review/policenta_v3/blind_c/651.json": "899716e85fbc99460a4a0a73c61d52ef9aaa0ccb3e9b075d0faace99990f40e8",
+    "data/working/label_review/policenta_v3/blind_c/661.json": "e7d1b941d36c20736f7b0a4b9c40b4eec893412bdab0894074cd249262cb5251",
+    "data/working/label_review/policenta_v3/blind_c/671.json": "742586c4582d8dd51ce37808868c5accd749d06c080f3b9d36c3a57d9ecb30ab",
+    "data/working/label_review/policenta_v3/blind_c/681.json": "a2b81fb156cf2b79ef6cb5677fd5111b9ee1eded7c4ccb09a20d26e3551e52ba",
+    "data/working/label_review/policenta_v3/blind_c/691.json": "3e38370a91ba2674b272d824b87c2c52d2a5910ee4f88221ee98722413a7bd1d",
+    "data/working/label_review/policenta_v3/blind_c/701.json": "6666252df942a3050420c852cebb375cb284340d9f2d4697e77e5ebc527cd3b5",
+    "data/working/label_review/policenta_v3/blind_c/711.json": "0ce875cacae28c6c5a07d7bc4b36941cab0dba785f050be1c79d903b47535358",
+    "data/working/label_review/policenta_v3/blind_c/721.json": "380092c25f5f4602beb14ebf396f246d2b82c17244eaaf101a0b07dd11c94f03",
+    "data/working/label_review/policenta_v3/blind_c/731.json": "5bfbbb619bef5cef862aede9cc4ea3f9b16bb65838c8aaa349fd02afe2b8cd50",
+    "data/working/label_review/policenta_v3/blind_c/741.json": "0e9b5dba74b5f788ef1cbf19a912eb2d8363a8fc1558daec8ddcc4e19d048f28",
+    "data/working/label_review/policenta_v3/blind_c/751.json": "686bca1182331c65cbe224198bcca4ff243d43b5dc26ae2abdc0811a8a007d91",
+    "data/working/label_review/policenta_v3/blind_c/761.json": "7d0310797bf4848f93fa73a4b97e2ac89033a13f456d728976e8da0e41febf89",
+    "data/working/label_review/policenta_v3/blind_c/771.json": "6c556632536ae4c78a5355dd17dc6c20a04a21b575b4ff31e1b681c98dc7e404",
+    "data/working/label_review/policenta_v3/blind_c/781.json": "cd7706934f73c008c3d5e89c23b28432082bab461fa558676af52ec1f9bd64b3",
+    "data/working/label_review/policenta_v3/blind_c/791.json": "d5b7ed6340f4a776f7743e2e6902899aa0a642df6fd0bb049284a1b8da44a159",
+    "data/working/label_review/policenta_v3/blind_c/801.json": "7237b1634aa6bdddcc4f2a002ee97d934c913fd1703eb84a24317f9940332cb2",
+    "data/working/label_review/policenta_v3/blind_c/811.json": "c9ff83cc6a1cef348f32c51a27171723d59f2ff8144c82062647bbff05c892b5",
+    "data/working/label_review/policenta_v3/blind_c/821.json": "209dbde360b80ec5c50f19ce48e7f2056d85f1f8a1b2ce00da86358c61edd16d",
+    "data/working/label_review/policenta_v3/blind_c/831.json": "188f331168f3118c01f0c3050b7ed87664c0cdb4ecb53c434a4adff4eb0202e6",
+    "data/working/label_review/policenta_v3/blind_c/841.json": "c0b63dbdd068a5ce26c4970d7a539c7698030102012731aaa0f969b7ce3392ff",
+    "data/working/label_review/policenta_v3/blind_c/851.json": "ec4389caf161a4204e879dbd6137b742dbe30869b4a0979c7d103c2572cc06e4",
+    "data/working/label_review/policenta_v3/blind_c/861.json": "6fc23d5b9ffb42d423e083a6dd34b04202cd03f79f24e7c94f8fe6f3fb21e936",
+    "data/working/label_review/policenta_v3/blind_c/871.json": "75855618754d935cceb9fed5359e975a41023e6dc880ee8c222105231cc6ab4d",
+    "data/working/label_review/policenta_v3/blind_eval/H054.json": "6ef15319c097427c9fc469af2bfe81eb8efeac08e398280191a8f65eb6ecf023",
+    "data/working/label_review/policenta_v3/blind_eval/P940.json": "2528b4524699c1e31785c22a96e9da46f11127488133cc3bcb7a111de94a14ee",
+    "data/working/label_review/policenta_v3/repeat/batch.json": "4e60b7a579509df2b30f72ba29aff203aa26ee25e4099bdc357338192a80991f"
+  },
+  "metadata_sha256": {
+    "adjudication.json": "ea86e6180ad85a48e762b8dfff214f877e141f2872d63030238ba25a9c8e239c",
+    "audit.json": "6d3b08806009d7ad0677b13bde6d5632e8ced4a13141e2441d7490d03f98a026",
+    "confirmed_negatives.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "dataset_card.md": "630831fb909a4aba44c5cfc8b744d9a04b37545f4de8a3dd50dbc173522a549c",
+    "data_spec.yaml": "79cf05755da004566573f4432f390479d6b55cf23ee492b7372205cf26e911ac",
+    "decisions.csv": "fad745611b2546ced0631cc3dd4324e4978ab6185ffdd6fed975554b38a28944",
+    "examples.jpg": "8942facbac003de95d03aa77ccec5666cbeeab1eaa46338efe2501158bdef210",
+    "ignore_full_image.json": "cb280dc3368e848d9cbbcaa2d7eb66bc9cc2a467a0238ebecf2eb785e1f91085",
+    "ignore_regions.json": "ec696b8ecc2a41647cb3f9d45de4c84c0a2343b30057b4e54da4b7ddc5b7b4cb",
+    "inventory.json": "6955065c45a3c4c719dbfd69e884b609c3a3f3852518dd3bf7a597b5fa550468",
+    "manifest.csv": "139dd78eb78e6fe8407dcde410967bd1b17555a46aee1c769b9a0fc34c0b6b09",
+    "nhan_theo_void.csv": "a425d62e0234550ad76355c1cd1d3e2a5fff71b5edaa5373cdae19692f643ae6",
+    "pairs000.jpg": "75421d931081e0c15fe69dd5a7bd4ab6ced8d129836e6bf25733b435f18fcfd0",
+    "review.json": "34980b46f9540235aadaaa38bfc52362d9887b94638bf924bde22e8b1e942887",
+    "rules.md": "00b7faca6e5a2fc888118ecc7f84144d8881b326ba9cf898df56005c3f3698bc",
+    "sample.json": "277219d6d6c39a7e078b07090cc55dedcbdb17f67d9742ad57fa6654633feea2",
+    "splits.json": "d97b28bc85d6661644d85414607ebf4a9be313e4fef3555db2f8771be2894560",
+    "tra_cuu.html": "5dfa7b247efbdf11aa074eb8bd100ce24da1ab9a892050bf3d81a6d177c7262e"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "dataset_version": "policenta_void_chot_v1",
+  "status": "locked",
+  "source": "policenta_v15",
+  "splits": {
+    "train": {
+      "images": 145,
+      "positive": 98,
+      "negative": 47,
+      "boxes": 270
+    },
+    "val": {
+      "images": 50,
+      "positive": 32,
+      "negative": 18,
+      "boxes": 81
+    },
+    "test": {
+      "images": 41,
+      "positive": 39,
+      "negative": 2,
+      "boxes": 112
+    }
+  },
+  "input_sha256": {
+    "data/working/label_review/policenta_v15_recheck_v1/phan_nhom_void_toan_bo_v2/phan_nhom_void.csv": "994da877a1d8cd0d82b7e0b381be11d32307e26e33cee283e6bd9d8df3cf9266",
+    "data/working/label_review/policenta_v15_recheck_v1/phan_nhom_void_toan_bo_v2/theo_anh.csv": "676ce478f198bccd06765ab719d64dc6ca42b66782cf0af715b36ab9e1cd6949",
+    "data/working/label_review/policenta_v15_recheck_v1/phan_nhom_void_toan_bo_v2/audit.json": "7bc5098b4274c8d77c902034226dd53d579403b01d750d80dffae1006f0638dd",
+    "data/working/label_review/policenta_v15_recheck_v1/doi_chieu_void_toan_bo_v1/g1_hien_tai.csv": "be488df043746db1050a1f36b1455ea2dc86a74c5cea083859fee297555fa5ad",
+    "data/working/label_review/relabel_001/policenta_review/decisions.json": "272dcb91140ecd3f4b0eec8eea2db61bc7a8b702320e257fd5abcb1717a1b4c2",
+    "data/processed/public_v0/manifest.csv": "b1bdb21a84dbe17c25d445c855d92274c794006970efd9a675de96fed9712547",
+    "data/provenance/policenta_v15.source.json": "337feabdd97242c45cd03b60ecd63f27d514628cbe58b69cbd1bc65df57844a4",
+    "data/processed/public_v5/manifest.csv": "9598537b113c29b03042c702e4cab295e01ac477a5ac34a123b28704d04823df",
+    "data/processed/public_v5/lock.json": "45e5ffc6d4762ed4ce5fb03ae937cfb21bfe7658c1636a378ebe04a14ebd8850"
+  },
+  "decisions": {
+    "am_chua_xac_nhan": 42,
+    "vung_chua_ro": 604,
+    "vung_tung_cach_ly": 25,
+    "am_da_chot": 67,
+    "duong_da_chot": 169,
+    "g1_cu_chua_doi_chieu": 43,
+    "anh_chua_chot": 41,
+    "giu_nhom_test": 54
+  },
+  "polygon_boxes": 0,
+  "metadata_sha256": {
+    "data.yaml": "6d80693ee4905f42bb30d2c3731fb5bdb790474954ca7510d91731ead9fa3f25",
+    "dataset_card.md": "6c7ff9f512050f1cc2c1e09b38bf7645d2fd34d5252046430faf6d122ebdf790",
+    "manifest.csv": "cbf98a4b5d74ba610632a9c7a6bad736ba42f8df9c341f7451790806de712ace",
+    "nhan_theo_void.csv": "af5249a2fa02338f346e44d8d108241c5709f0ade37f9d9dffed0a03a1b248d3",
+    "quyet_dinh_anh.csv": "fc18c28c6f287849ddf7a100684daebd1558afac8134b247cdace2b979f208f8",
+    "ra_toan_anh.json": "2edaee755471490f1d01cbe213ec33b8197b7b0c757cf0a22f7ab824d1b94f97"
+  }
+}

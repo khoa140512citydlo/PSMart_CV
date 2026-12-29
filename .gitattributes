@@ -1,0 +1,3 @@
+# Preserve the exact bytes of files referenced by dataset and report hashes.
+data/** -text
+deliverables/** -text

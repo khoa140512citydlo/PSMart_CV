@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "dataset_version": "policenta_reviewed_v1",
+  "status": "locked",
+  "source_id": "policenta_empty_shelf_v15",
+  "source_url": "https://universe.roboflow.com/policenta/empty-shelf-detection/dataset/15",
+  "license_declared_in_export": "CC BY 4.0",
+  "source_zip_sha256": "34a294839f612dc89cb1c4769808c6584ba9f7d04998f44439a2c961d4beda54",
+  "split_policy": "source_split",
+  "splits": {
+    "train": {
+      "images": 144,
+      "positive": 95,
+      "negative": 49,
+      "boxes": 265
+    },
+    "val": {
+      "images": 52,
+      "positive": 36,
+      "negative": 16,
+      "boxes": 117
+    },
+    "test": {
+      "images": 20,
+      "positive": 18,
+      "negative": 2,
+      "boxes": 50
+    }
+  },
+  "excluded_train_val": 16,
+  "reference_lock_sha256": "323b34f7c9956816adf53b9e138d1c9ee0b33c62ff39dd02f29feaf6d4d1c1b1",
+  "input_sha256": {
+    "data/working/label_review/relabel_001/policenta_review/train_val_annotations_002/manifest.csv": "44eed5678abe3bb4be3eda255816388619281257e48f71fcb6582d658aac2760",
+    "data/working/label_review/relabel_001/policenta_review/decisions.json": "272dcb91140ecd3f4b0eec8eea2db61bc7a8b702320e257fd5abcb1717a1b4c2",
+    "data/provenance/policenta_v15.source.json": "337feabdd97242c45cd03b60ecd63f27d514628cbe58b69cbd1bc65df57844a4",
+    "outputs/audits/duplicate_check_20261204T165940Z_7709e8/matches.csv": "a8fa9c601a4f696319e7ed117c8835e58726da65a32e95146170c95398275a7b",
+    "outputs/audits/duplicate_check_20261204T165940Z_7709e8/image_hashes.csv": "13ab5c6c8fc0e4178da9d69e48b1d3d80ffb980b22e8b28f2f55b6b838f2db27",
+    "data/working/label_review/relabel_001/policenta_review/scene_candidates.md": "ff0330663ddfbb94d1a9e8197200a66c78890306fd659f914f9ffd17e925b834",
+    "data/processed/public_v0/manifest.csv": "b1bdb21a84dbe17c25d445c855d92274c794006970efd9a675de96fed9712547",
+    "data/processed/public_v0/lock.json": "323b34f7c9956816adf53b9e138d1c9ee0b33c62ff39dd02f29feaf6d4d1c1b1",
+    "outputs/audits/policenta_reviewed_v1_scenes/geometry_probe.json": "c218c6028a48e7b34f65f0ddb589ca829eaec6d5e8db867456e9cb5e3a3d71cd",
+    "outputs/audits/policenta_reviewed_v1_scenes/phash_review.json": "e5e54afa35eee20c927c818a6a17a4afe99d4898112d7da898c0a97a369571f4",
+    "outputs/audits/policenta_reviewed_v1_scenes/visual_decisions.json": "8e8530d18adc0e8242fd6cdce6ed5cca6bac5b059906740cce86c32bd7a196b8"
+  },
+  "metadata_sha256": {
+    "manifest.csv": "8a0e0fc999582333021e36bebabc9b27dbba6f6eb255030548e138a9572b6757",
+    "data.yaml": "7fdc1c59d9aefc01977a2348ef697fc9d7d0e4006501b09a043011f0408f1ee1",
+    "selection.json": "6571de4729846046a819a35bc670b292fb383879d85567cf34bc61b30f97db3b",
+    "dataset_card.md": "6f8b9aeb3d705a43dcb04cf08fa078aaa6bec506f1760ce5508d2041bd75fe42",
+    "overlays/train.jpg": "f62f8c93baaea3fb942b8cb62310b3c2fc1dbb7304dd5778c54e1c5a0a40a577",
+    "overlays/val.jpg": "e137b7f4e631cc9ccea4c22f15dbcae93d652fa40894d419c5882fedb7b7c76e"
+  }
+}

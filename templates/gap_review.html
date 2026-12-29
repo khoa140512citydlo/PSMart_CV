@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rà nhãn vùng trống</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      background: #f5f7f8;
+      color: #19272d;
+      --line: #c8d2d7;
+      --accent: #086358;
+    }
+    * { box-sizing: border-box; }
+    body { max-width: 82rem; margin: 0 auto; padding: 1.2rem; }
+    h1 { margin: 0; font-size: 1.6rem; }
+    p { margin: .55rem 0; }
+    label { display: block; font-weight: 600; }
+    input, button, select, textarea {
+      font: inherit; min-height: 2.45rem; border: 1px solid var(--line);
+      border-radius: .4rem; padding: .35rem .6rem; background: #fff; color: inherit;
+    }
+    textarea { width: 100%; resize: vertical; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; opacity: .55; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .masthead, .toolbar, .actions, .jump {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .55rem;
+    }
+    .masthead { justify-content: space-between; margin-bottom: .8rem; }
+    .toolbar {
+      padding: .8rem; background: #fff; border: 1px solid var(--line);
+      border-radius: .55rem; margin-bottom: .85rem;
+    }
+    .jump { flex: 1 1 20rem; }
+    .stage { flex-basis: 100%; }
+    .jump select { flex: 1 1 14rem; min-width: 0; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(19rem, 1fr); gap: 1rem; }
+    .panel {
+      min-width: 0; background: #fff; border: 1px solid var(--line);
+      border-radius: .55rem; padding: .85rem;
+    }
+    .photo { background: #19272d; overflow: auto; border-radius: .35rem; }
+    canvas { width: 100%; display: block; touch-action: none; cursor: crosshair; }
+    .photo.zoomed canvas { width: 160%; }
+    fieldset { border: 0; padding: 0; margin: 0 0 .9rem; min-width: 0; }
+    legend { padding: 0; margin: 0 0 .45rem; font-weight: 700; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+    .form-grid input, #boxList, #reviewer, #status { width: 100%; }
+    .decision-form > label { margin: .55rem 0 .2rem; }
+    .actions { margin: .48rem 0; }
+    .hint { font-size: .9rem; color: #455961; }
+    .error { color: #a22c21; }
+    output { color: #235950; }
+    [hidden] { display: none !important; }
+    @media (max-width: 48rem) {
+      body { padding: .65rem; }
+      .layout { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div>
+      <h1 id="reviewTitle">Rà nhãn vùng trống</h1>
+      <p id="progress" class="hint" aria-live="polite"></p>
+      <p id="roleProgress" class="hint" hidden></p>
+      <p id="reviewLinks" class="hint" hidden></p>
+    </div>
+    <div class="actions">
+      <input id="inputFile" type="file" accept="application/json,.json" hidden>
+      <button id="import" type="button">Mở kết quả đã lưu</button>
+      <button id="export" type="button">Xuất quyết định</button>
+    </div>
+  </header>
+  <nav class="toolbar" aria-label="Chọn ảnh">
+    <div class="jump stage">
+      <label for="groupList">Nhóm ảnh</label>
+      <select id="groupList"></select>
+    </div>
+    <button id="previous" type="button">Ảnh trước</button>
+    <div class="jump">
+      <label for="photoList">Ảnh đang rà</label>
+      <select id="photoList"></select>
+    </div>
+    <button id="next" type="button">Ảnh sau</button>
+  </nav>
+  <p id="message" role="status" aria-live="polite" hidden></p>
+  <main class="layout">
+    <section class="panel" aria-label="Ảnh kệ">
+      <p id="photoInfo" class="hint"></p>
+      <div id="photo" class="photo">
+        <canvas id="canvas" aria-label="Ảnh kệ đang rà. Có thể nhập tọa độ khung ở biểu mẫu."></canvas>
+      </div>
+      <p id="imageError" class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button id="zoom" type="button" aria-pressed="false">Phóng ảnh</button>
+        <button id="showOld" type="button" aria-pressed="false">Hiện khung cũ</button>
+        <button id="copyOld" type="button" hidden>Dùng khung cũ làm nháp</button>
+      </div>
+      <p class="hint">Rà toàn bộ ảnh trước khi hiện nhãn cũ. Kéo trên ảnh để khoanh vùng trống. Khung mới có màu xanh. Khung cũ có nét đứt màu cam.</p>
+    </section>
+    <section class="panel" aria-label="Ghi quyết định">
+      <fieldset>
+        <legend>Khung nháp</legend>
+        <label for="boxList">Chọn khung cần chỉnh</label>
+        <select id="boxList"></select>
+        <p class="hint">Tọa độ từ 0 đến 1, tính từ góc trên trái của ảnh.</p>
+        <div class="form-grid">
+          <label>Trái<input id="x1" type="number" min="0" max="1" step="any"></label>
+          <label>Trên<input id="y1" type="number" min="0" max="1" step="any"></label>
+          <label>Phải<input id="x2" type="number" min="0" max="1" step="any"></label>
+          <label>Dưới<input id="y2" type="number" min="0" max="1" step="any"></label>
+        </div>
+        <div class="actions">
+          <button id="addBox" type="button">Thêm theo tọa độ</button>
+          <button id="editBox" type="button">Cập nhật khung chọn</button>
+          <button id="deleteBox" type="button">Xóa khung chọn</button>
+          <button id="deleteLast" type="button">Xóa khung cuối</button>
+        </div>
+      </fieldset>
+      <form id="decision" class="decision-form">
+        <label for="reviewer">Người rà</label>
+        <input id="reviewer" required maxlength="100">
+        <label for="status">Quyết định sau khi rà hết ảnh</label>
+        <select id="status" required>
+          <option value="">Chọn quyết định</option>
+          <option value="reviewed_positive">Có vùng trống · đã khoanh đủ</option>
+          <option value="reviewed_negative">Không có vùng trống mục tiêu</option>
+          <option value="hold">Giữ lại để rà thêm</option>
+        </select>
+        <label for="reason">Lý do hoặc phần nhãn đã sửa</label>
+        <textarea id="reason" required rows="3" maxlength="1000"></textarea>
+        <div class="actions">
+          <button class="primary" type="submit">Ghi quyết định</button>
+        </div>
+      </form>
+      <output id="decisionState" aria-live="polite"></output>
+      <p class="hint">Xuất tệp JSON để giữ các quyết định đã ghi và mở lại khi cần. Bản nháp chỉ tồn tại khi trang còn mở.</p>
+    </section>
+  </main>
+  <script>
+    const review = /*__REVIEW_DATA__*/;
+    const byId = (id) => document.getElementById(id);
+    if (review.title) {
+      byId("reviewTitle").textContent = review.title;
+      document.title = review.title;
+    }
+    if (review.links?.length) {
+      const links = byId("reviewLinks");
+      review.links.forEach(([label, path], index) => {
+        if (index) links.append(" · ");
+        const link = document.createElement("a");
+        link.textContent = label;
+        link.href = path;
+        links.append(link);
+      });
+      links.hidden = false;
+    }
+    const conditionLabels = {
+      reviewed_positive: "Có vùng trống",
+      reviewed_negative: "Không có vùng trống",
+      hold: "Giữ lại",
+    };
+    const roleLabels = {
+      tune: "Chọn cấu hình", val_tune: "Chọn cấu hình", calibration: "Chọn cấu hình",
+      compare: "Đối chiếu", audit: "Đối chiếu", val_audit: "Đối chiếu",
+      train: "Train", val: "Validation", test: "Test",
+    };
+    const groupLabels = review.group_labels ?? {
+      validation: "Validation chính",
+      train: "Train chính",
+      reserve: "Ảnh dự phòng",
+    };
+    const canvas = byId("canvas");
+    const context = canvas.getContext("2d");
+    const coordinateFields = ["x1", "y1", "x2", "y2"].map(byId);
+    const signed = new Map();
+    const drafts = new Map();
+    const dirty = new Set();
+    const itemsById = new Map(review.items.map((item) => [item.image_id, item]));
+    const groups = Object.fromEntries(Object.keys(groupLabels).map((key) => [key, []]));
+    const lastInGroup = new Map();
+    const isReserve = (item) => ["reserve", "backup", "standby"].includes(item.priority);
+    review.items.forEach((item, index) => {
+      const key = item.group ?? (isReserve(item) ? "reserve" : item.role === "train" ? "train" : "validation");
+      groups[key].push(index);
+    });
+    let visibleIndices = [];
+    let active = 0;
+    let image = null;
+    let selected = -1;
+    let revealOld = false;
+    let drag = null;
+
+    function current() {
+      return review.items[active];
+    }
+
+    function draft() {
+      const id = current().image_id;
+      if (!drafts.has(id)) {
+        const saved = signed.get(id);
+        drafts.set(id, saved
+          ? { status: saved.status, reason: saved.reason, boxes: saved.boxes.map((box) => box.slice()) }
+          : { status: "", reason: "", boxes: [] });
+      }
+      return drafts.get(id);
+    }
+
+    function statusMessage(message, error = false) {
+      const element = byId("message");
+      element.textContent = message;
+      element.hidden = !message;
+      element.classList.toggle("error", error);
+    }
+
+    function updateProgress() {
+      let completed = 0;
+      const roleCounts = new Map();
+      visibleIndices.forEach((index, offset) => {
+        const item = review.items[index];
+        const id = item.image_id;
+        const decision = signed.get(id);
+        const state = dirty.has(id) ? "nháp" : decision ? conditionLabels[decision.status] : "chưa rà";
+        const role = roleLabels[item.role] || item.role;
+        const roleCount = roleCounts.get(role) || { done: 0, total: 0 };
+        roleCount.total += 1;
+        if (decision && !dirty.has(id)) {
+          roleCount.done += 1;
+          completed += 1;
+        }
+        roleCounts.set(role, roleCount);
+        byId("photoList").options[offset].textContent = item.code + " · " + state;
+      });
+      byId("progress").textContent = completed + "/" + visibleIndices.length +
+        " ảnh trong nhóm đã ghi quyết định";
+      const roleProgress = byId("roleProgress");
+      roleProgress.hidden = roleCounts.size < 2;
+      roleProgress.textContent = Array.from(roleCounts, ([role, count]) =>
+        role + " " + count.done + "/" + count.total).join(" · ");
+      byId("export").disabled = !Array.from(signed.keys()).some((id) => !dirty.has(id));
+      byId("decisionState").textContent = dirty.has(current().image_id) ? "Có thay đổi chưa ghi."
+        : signed.has(current().image_id) ? "Quyết định đã ghi." : "";
+    }
+
+    function validBox(box) {
+      return Array.isArray(box) && box.length === 4 &&
+        box.every((value) => Number.isFinite(value) && value >= 0 && value <= 1) &&
+        box[0] < box[2] && box[1] < box[3];
+    }
+
+    function paintBox(box, label, color, dashed = false, isSelected = false) {
+      const [x1, y1, x2, y2] = box;
+      const width = canvas.width;
+      const height = canvas.height;
+      context.strokeStyle = color;
+      context.lineWidth = isSelected ? 4 : 2.5;
+      context.setLineDash(dashed ? [6, 4] : []);
+      context.strokeRect(x1 * width, y1 * height, (x2 - x1) * width, (y2 - y1) * height);
+      context.setLineDash([]);
+      context.font = "bold 15px system-ui";
+      const labelWidth = context.measureText(label).width + 8;
+      const labelX = Math.max(0, Math.min(x1 * width, width - labelWidth));
+      const labelY = Math.max(0, y1 * height - 21);
+      context.fillStyle = color;
+      context.fillRect(labelX, labelY, labelWidth, 21);
+      context.fillStyle = "#152023";
+      context.fillText(label, labelX + 4, labelY + 16);
+    }
+
+    function draw() {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      if (!image) return;
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      if (revealOld) {
+        current().old_boxes.forEach((box, index) => paintBox(box, "C" + (index + 1), "#ffb34b", true));
+      }
+      draft().boxes.forEach((box, index) => paintBox(box, String(index + 1), "#52f1be", false, selected === index));
+      if (drag?.preview && validBox(drag.preview)) paintBox(drag.preview, "+", "#cffdeb");
+    }
+
+    function updateBoxList() {
+      const boxes = draft().boxes;
+      if (selected >= boxes.length) selected = boxes.length - 1;
+      const list = byId("boxList");
+      list.replaceChildren(new Option("Chưa chọn", "-1"));
+      boxes.forEach((_, index) => list.add(new Option("Khung " + (index + 1), String(index))));
+      list.value = String(selected);
+      coordinateFields.forEach((field, index) => {
+        field.value = selected < 0 ? "" : boxes[selected][index];
+      });
+      byId("editBox").disabled = selected < 0;
+      byId("deleteBox").disabled = selected < 0;
+      byId("deleteLast").disabled = !boxes.length;
+      byId("copyOld").disabled = !current().old_boxes.length || Boolean(boxes.length);
+      draw();
+    }
+
+    function toggleOld(show) {
+      revealOld = show;
+      byId("showOld").textContent = show ? "Ẩn khung cũ" : "Hiện khung cũ";
+      byId("showOld").setAttribute("aria-pressed", String(show));
+      byId("copyOld").hidden = !show;
+      draw();
+    }
+
+    function showPhoto(index) {
+      const position = visibleIndices.indexOf(index);
+      if (position < 0) return;
+      active = index;
+      lastInGroup.set(byId("groupList").value, index);
+      const item = current();
+      const loading = new Image();
+      image = null;
+      selected = -1;
+      drag = null;
+      canvas.width = item.width;
+      canvas.height = item.height;
+      byId("photoList").value = String(index);
+      byId("previous").disabled = position === 0;
+      byId("next").disabled = position === visibleIndices.length - 1;
+      const role = roleLabels[item.role] || item.role;
+      const backup = isReserve(item) ? " · dự phòng" : "";
+      byId("photoInfo").textContent = item.code + " · " + role + " · " + item.source + backup +
+        " · " + (position + 1) + "/" + visibleIndices.length;
+      byId("imageError").hidden = true;
+      byId("status").value = draft().status;
+      byId("reason").value = draft().reason;
+      toggleOld(false);
+      updateProgress();
+      updateBoxList();
+      statusMessage("");
+
+      function failImage() {
+        if (current() !== item) return;
+        byId("imageError").textContent = "Không mở được ảnh đúng kích thước. Kiểm tra đường dẫn trong gói rà.";
+        byId("imageError").hidden = false;
+      }
+
+      loading.onload = () => {
+        if (current() !== item) return;
+        if (loading.naturalWidth !== item.width || loading.naturalHeight !== item.height) {
+          failImage();
+          return;
+        }
+        image = loading;
+        draw();
+      };
+      loading.onerror = failImage;
+      if (typeof item.image === "string" && item.image.length &&
+          !/^(?:[a-z][a-z\d+.-]*:|[\\/])/i.test(item.image)) {
+        loading.src = item.image;
+      } else {
+        failImage();
+      }
+    }
+
+    function showGroup(key) {
+      visibleIndices = groups[key];
+      byId("groupList").value = key;
+      byId("photoList").replaceChildren(...visibleIndices.map((index) =>
+        new Option(review.items[index].code, String(index))));
+      if (visibleIndices.length) showPhoto(lastInGroup.get(key) ?? visibleIndices[0]);
+    }
+
+    function movePhoto(offset) {
+      const index = visibleIndices[visibleIndices.indexOf(active) + offset];
+      if (index !== undefined) showPhoto(index);
+    }
+
+    function markDirty() {
+      dirty.add(current().image_id);
+      updateProgress();
+    }
+
+    function addOrEditBox(box, replace) {
+      if (!validBox(box)) {
+        statusMessage("Nhập tọa độ hợp lệ hoặc kéo một khung có diện tích trên ảnh.", true);
+        return;
+      }
+      if (draft().boxes.some((other, i) => i !== replace && other.every((value, j) => value === box[j]))) {
+        statusMessage("Khung này đã có trong ảnh.", true);
+        return;
+      }
+      if (replace < 0) {
+        selected = draft().boxes.push(box) - 1;
+      } else {
+        draft().boxes[replace] = box;
+      }
+      markDirty();
+      updateBoxList();
+      statusMessage("");
+    }
+
+    function removeBox(index) {
+      if (index < 0 || index >= draft().boxes.length) return;
+      draft().boxes.splice(index, 1);
+      selected = Math.min(index, draft().boxes.length - 1);
+      markDirty();
+      updateBoxList();
+    }
+
+    function pointerPoint(event) {
+      const rect = canvas.getBoundingClientRect();
+      const clamp = (value) => Math.max(0, Math.min(1, value));
+      return [clamp((event.clientX - rect.left) / rect.width), clamp((event.clientY - rect.top) / rect.height)];
+    }
+
+    function dragBounds(start, end) {
+      return [
+        Math.min(start[0], end[0]), Math.min(start[1], end[1]),
+        Math.max(start[0], end[0]), Math.max(start[1], end[1]),
+      ].map((number) => Math.round(number * 1e6) / 1e6);
+    }
+
+    canvas.addEventListener("pointerdown", (event) => {
+      if (!image || drag || !event.isPrimary || event.button !== 0) return;
+      drag = { id: event.pointerId, start: pointerPoint(event), preview: null };
+      canvas.setPointerCapture(event.pointerId);
+    });
+    canvas.addEventListener("pointermove", (event) => {
+      if (drag?.id !== event.pointerId) return;
+      drag.preview = dragBounds(drag.start, pointerPoint(event));
+      draw();
+    });
+    canvas.addEventListener("pointerup", (event) => {
+      if (drag?.id !== event.pointerId) return;
+      const box = dragBounds(drag.start, pointerPoint(event));
+      drag = null;
+      if ((box[2] - box[0]) * canvas.width < 2 || (box[3] - box[1]) * canvas.height < 2) {
+        draw();
+        return;
+      }
+      addOrEditBox(box, -1);
+      draw();
+    });
+    const cancelDrag = (event) => {
+      if (drag?.id !== event.pointerId) return;
+      drag = null;
+      draw();
+    };
+    canvas.addEventListener("pointercancel", cancelDrag);
+    canvas.addEventListener("lostpointercapture", cancelDrag);
+
+    function validateDecision(entry) {
+      if (!entry || !itemsById.has(entry.image_id) || !Object.hasOwn(conditionLabels, entry.status) ||
+          typeof entry.reviewer !== "string" || !entry.reviewer.trim() ||
+          typeof entry.reason !== "string" || !entry.reason.trim() ||
+          !Array.isArray(entry.boxes) || !entry.boxes.every(validBox) ||
+          (entry.status === "reviewed_positive") !== Boolean(entry.boxes.length) ||
+          new Set(entry.boxes.map((box) => box.join(","))).size !== entry.boxes.length) {
+        throw new Error("Quyết định không hợp lệ cho ảnh " + (entry?.image_id || "không rõ"));
+      }
+      return {
+        image_id: entry.image_id,
+        status: entry.status,
+        boxes: entry.boxes.map((box) => box.slice()),
+        reviewer: entry.reviewer.trim(),
+        reason: entry.reason.trim(),
+      };
+    }
+
+    Object.entries(groupLabels).forEach(([key, label]) => {
+      const option = new Option(label + " (" + groups[key].length + " ảnh)", key);
+      option.disabled = groups[key].length === 0;
+      byId("groupList").add(option);
+    });
+    byId("groupList").addEventListener("change", () => showGroup(byId("groupList").value));
+    byId("photoList").addEventListener("change", () => showPhoto(Number(byId("photoList").value)));
+    byId("previous").addEventListener("click", () => movePhoto(-1));
+    byId("next").addEventListener("click", () => movePhoto(1));
+    byId("showOld").addEventListener("click", () => toggleOld(!revealOld));
+    byId("copyOld").addEventListener("click", () => {
+      if (!revealOld || draft().boxes.length || !current().old_boxes.length) return;
+      draft().boxes = current().old_boxes.map((box) => box.slice());
+      selected = 0;
+      markDirty();
+      updateBoxList();
+    });
+    byId("zoom").addEventListener("click", () => {
+      const on = byId("photo").classList.toggle("zoomed");
+      byId("zoom").setAttribute("aria-pressed", String(on));
+      byId("zoom").textContent = on ? "Thu ảnh" : "Phóng ảnh";
+    });
+    byId("boxList").addEventListener("change", () => {
+      selected = Number(byId("boxList").value);
+      updateBoxList();
+    });
+    const typedBox = () => coordinateFields.map((field) => field.valueAsNumber);
+    byId("addBox").addEventListener("click", () => addOrEditBox(typedBox(), -1));
+    byId("editBox").addEventListener("click", () => {
+      if (selected >= 0) addOrEditBox(typedBox(), selected);
+    });
+    byId("deleteBox").addEventListener("click", () => removeBox(selected));
+    byId("deleteLast").addEventListener("click", () => removeBox(draft().boxes.length - 1));
+    ["status", "reason"].forEach((key) => {
+      byId(key).addEventListener("input", () => {
+        draft()[key] = byId(key).value;
+        markDirty();
+      });
+    });
+
+    byId("decision").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const status = byId("status").value;
+      if (!image && status !== "hold") {
+        statusMessage("Cần mở được ảnh để xác nhận có hoặc không có vùng trống.", true);
+        return;
+      }
+      if (status === "reviewed_positive" && !draft().boxes.length) {
+        statusMessage("Thêm ít nhất một khung vùng trống.", true);
+        return;
+      }
+      if (status === "reviewed_negative" && draft().boxes.length) {
+        statusMessage("Xóa các khung nháp trước khi ghi ảnh không có vùng trống.", true);
+        return;
+      }
+      try {
+        const decision = validateDecision({
+          image_id: current().image_id,
+          status,
+          boxes: status === "reviewed_positive" ? draft().boxes : [],
+          reviewer: byId("reviewer").value,
+          reason: byId("reason").value,
+        });
+        signed.set(decision.image_id, decision);
+        dirty.delete(decision.image_id);
+        updateProgress();
+        statusMessage("Đã ghi quyết định cho " + current().code + ".");
+      } catch (error) {
+        statusMessage(error.message, true);
+      }
+    });
+
+    byId("export").addEventListener("click", () => {
+      const decisions = review.items.map((item) => item.image_id)
+        .filter((id) => signed.has(id) && !dirty.has(id)).map((id) => signed.get(id));
+      if (!decisions.length) return;
+      const payload = JSON.stringify({ review_id: review.review_id, decisions }, null, 2);
+      const url = URL.createObjectURL(new Blob([payload + "\n"], { type: "application/json" }));
+      const download = document.createElement("a");
+      download.href = url;
+      download.download = "decisions-" + review.review_id.replace(/[^\w-]+/g, "-") + ".json";
+      document.body.append(download);
+      download.click();
+      download.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      const suffix = dirty.size ? " Bản nháp chưa ghi vẫn còn trên trang." : "";
+      statusMessage("Đã xuất " + decisions.length + " quyết định." + suffix);
+    });
+
+    byId("import").addEventListener("click", () => byId("inputFile").click());
+    byId("inputFile").addEventListener("change", async (event) => {
+      const file = event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+      try {
+        const payload = JSON.parse(await file.text());
+        if (payload?.review_id !== review.review_id || !Array.isArray(payload.decisions)) {
+          throw new Error("Tệp không thuộc gói ảnh đang mở.");
+        }
+        const decisions = payload.decisions.map(validateDecision);
+        if (new Set(decisions.map(({ image_id }) => image_id)).size !== decisions.length) {
+          throw new Error("Tệp có mã ảnh bị lặp.");
+        }
+        if (decisions.some((entry) => dirty.has(entry.image_id) ||
+             (signed.has(entry.image_id) && JSON.stringify(signed.get(entry.image_id)) !== JSON.stringify(entry)))) {
+          throw new Error("Tệp đè lên quyết định hoặc bản nháp trên trang. Hãy xuất kết quả hiện tại và mở tệp trong một lượt mới.");
+        }
+        decisions.forEach((entry) => {
+          signed.set(entry.image_id, entry);
+          drafts.delete(entry.image_id);
+        });
+        if (!byId("reviewer").value && decisions.length) byId("reviewer").value = decisions[0].reviewer;
+        showPhoto(active);
+        statusMessage("Đã mở " + decisions.length + " quyết định.");
+      } catch (error) {
+        statusMessage(error.message, true);
+      }
+    });
+
+    const initialGroup = Object.keys(groups).find((key) => groups[key].length);
+    if (initialGroup) showGroup(initialGroup);
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "dataset_version": "policenta_void_full_v1",
+  "status": "locked",
+  "source": "policenta_v15",
+  "source_voids": 7057,
+  "splits": {
+    "test_related": {
+      "images": 54,
+      "reference_only": 54
+    },
+    "val": {
+      "images": 197,
+      "regions_only": 129,
+      "none": 18,
+      "full": 50
+    },
+    "train": {
+      "images": 682,
+      "none": 79,
+      "regions_only": 458,
+      "full": 145
+    },
+    "test": {
+      "images": 112,
+      "full": 41,
+      "regions_only": 68,
+      "none": 3
+    }
+  },
+  "input_sha256": {
+    "data/working/label_review/policenta_v15_recheck_v1/phan_nhom_void_toan_bo_v2/phan_nhom_void.csv": "994da877a1d8cd0d82b7e0b381be11d32307e26e33cee283e6bd9d8df3cf9266",
+    "data/working/label_review/policenta_v15_recheck_v1/phan_nhom_void_toan_bo_v2/theo_anh.csv": "676ce478f198bccd06765ab719d64dc6ca42b66782cf0af715b36ab9e1cd6949",
+    "data/working/label_review/policenta_v15_recheck_v1/phan_nhom_void_toan_bo_v2/audit.json": "7bc5098b4274c8d77c902034226dd53d579403b01d750d80dffae1006f0638dd",
+    "data/working/label_review/policenta_v15_recheck_v1/doi_chieu_void_toan_bo_v1/g1_hien_tai.csv": "be488df043746db1050a1f36b1455ea2dc86a74c5cea083859fee297555fa5ad",
+    "data/processed/policenta_void_chot_v1/lock.json": "af3985ce427dfdc0b8be42e1eb0849ea010a13f416c79df1c9022b01dbcfb768",
+    "data/processed/policenta_void_chot_v1/manifest.csv": "cbf98a4b5d74ba610632a9c7a6bad736ba42f8df9c341f7451790806de712ace",
+    "data/processed/policenta_void_chot_v1/quyet_dinh_anh.csv": "fc18c28c6f287849ddf7a100684daebd1558afac8134b247cdace2b979f208f8",
+    "data/processed/public_v5/lock.json": "45e5ffc6d4762ed4ce5fb03ae937cfb21bfe7658c1636a378ebe04a14ebd8850",
+    "data/processed/public_v5/manifest.csv": "9598537b113c29b03042c702e4cab295e01ac477a5ac34a123b28704d04823df"
+  },
+  "metadata_sha256": {
+    "manifest.csv": "21732c59548ec60722081063c1ae6d147d584f53b92a9c3dd59c6d970f01d9ec",
+    "phan_nhom_void.csv": "994da877a1d8cd0d82b7e0b381be11d32307e26e33cee283e6bd9d8df3cf9266",
+    "dataset_card.md": "165a374dc17b61021aeae1f8df38b5fb06bf4699e46d5d67ac22a939b8f062ec",
+    "annotations/test.json": "3f7aa54c1ead831bd96ce4787ce8c6acb23266e223d5929ac60d1f5fba49855e",
+    "annotations/test_related.json": "5047c802a0979a1b4cd7bf74d4a57a244321a3476b49daa45683bc4d9e5183a1",
+    "annotations/train.json": "b3ace31abc36bceaf176209810841d92c91834addfa963b758537bf8bd08bef6",
+    "annotations/val.json": "0de0f3c261ddc2c9e4756bfd20491de457d5dceae703fbec1ba375d004b75547"
+  }
+}

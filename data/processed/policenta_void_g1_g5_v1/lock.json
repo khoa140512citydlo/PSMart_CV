@@ -1,0 +1,91 @@
+{
+  "dataset_version": "policenta_void_g1_g5_v1",
+  "status": "locked_partial_labels",
+  "source": "policenta_v15",
+  "source_voids": 7057,
+  "decision_input": "data/working/label_review/policenta_v15_recheck_v1/phan_nhom_void_g1_g5_v1/quyet_dinh_ra_lai.csv",
+  "splits": {
+    "train": {
+      "G1": 1380,
+      "G2": 266,
+      "G3": 1688,
+      "G4": 362,
+      "G5": 390,
+      "images": 682,
+      "source_voids": 4637,
+      "retained": 3708,
+      "mapped": 378,
+      "excluded_wrong": 224,
+      "unresolved": 327,
+      "unreviewed": 0,
+      "images_without_class": 35,
+      "polygon_boxes": 1,
+      "duplicate_labels": 0
+    },
+    "val": {
+      "G1": 398,
+      "G2": 70,
+      "G3": 452,
+      "G4": 117,
+      "G5": 122,
+      "images": 197,
+      "source_voids": 1294,
+      "retained": 1031,
+      "mapped": 128,
+      "excluded_wrong": 55,
+      "unresolved": 80,
+      "unreviewed": 0,
+      "images_without_class": 11,
+      "polygon_boxes": 4,
+      "duplicate_labels": 0
+    },
+    "test": {
+      "G1": 292,
+      "G2": 74,
+      "G3": 280,
+      "G4": 41,
+      "G5": 15,
+      "images": 112,
+      "source_voids": 754,
+      "retained": 649,
+      "mapped": 53,
+      "excluded_wrong": 7,
+      "unresolved": 45,
+      "unreviewed": 0,
+      "images_without_class": 1,
+      "polygon_boxes": 0,
+      "duplicate_labels": 0
+    },
+    "test_related": {
+      "G1": 130,
+      "G2": 28,
+      "G3": 132,
+      "G4": 22,
+      "G5": 31,
+      "images": 54,
+      "source_voids": 372,
+      "retained": 305,
+      "mapped": 38,
+      "excluded_wrong": 17,
+      "unresolved": 12,
+      "unreviewed": 0,
+      "images_without_class": 0,
+      "polygon_boxes": 0,
+      "duplicate_labels": 0
+    }
+  },
+  "input_sha256": {
+    "data/processed/policenta_void_full_v1/lock.json": "e13e0f83d471de4ba1cada1519648b63ecfb4ffda722b40b0376c60b70a50bdc",
+    "data/working/label_review/policenta_v15_recheck_v1/phan_nhom_void_toan_bo_v2/phan_nhom_void.csv": "994da877a1d8cd0d82b7e0b381be11d32307e26e33cee283e6bd9d8df3cf9266",
+    "data/working/label_review/policenta_v15_recheck_v1/phan_nhom_void_g1_g5_v1/quyet_dinh_ra_lai.csv": "934d40f5d72a5814c6497fce6022eb51c88ef4556e8c73d824964f191e9aaf5b"
+  },
+  "metadata_sha256": {
+    "dataset_card.md": "011aeb4910fe0a23fb11781ac555430f0f6543b5c3faf483a9401cd69a4d2733",
+    "data_spec.yaml": "ff79e3435e0a7fabe07a8e838bbf9d3dc7ba3aa05ee1c2441cdd8c758040ffbd",
+    "ignore_regions.json": "8ae4b7778e4c640a75fc190877d736a590a91388b0be569fc586a3b48ad81e38",
+    "manifest.csv": "ce4dfa37d2832e51c52397b5cc59c2337b72f615c153c4358a45ebfddbd3d97d",
+    "nhan_theo_void.csv": "635e23a9fec1cc39cb41fba7a0bfeeda8f79e39afc8c92da7608ae5267d05bcc",
+    "reclassification_decisions.csv": "934d40f5d72a5814c6497fce6022eb51c88ef4556e8c73d824964f191e9aaf5b",
+    "tra_cuu.html": "827b96986e83069c310ccd6a4f00e7ed14bc96ae1383e8d139e6253c83c1a1b8"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "reviewer": "user",
+  "date": "2026-12-11",
+  "statement": "ko cần thiết nữa chốt luôn đi",
+  "approved_scope": "data/processed/public_v2/retail_review",
+  "approved_scope_manifest_sha256": "6609169ac47498d22bf077d7d3c63ba208604173da7ff5d0a4ce8f7a1e20f69d",
+  "approved_scope_regions_sha256": "919a03999a597165e5af01464a19e2dcdad0317e8d86e3a2a2443eca8fde5a93",
+  "images": 898,
+  "label_policy": "numbered_groups_bulk_signoff"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "example_only": true,
+  "active": false,
+  "shelf_id": null,
+  "planogram_version": null,
+  "effective_from": null,
+  "reference": {
+    "relative_image_path": null,
+    "image_sha256": null,
+    "rectified_width_px": null,
+    "rectified_height_px": null
+  },
+  "coordinate_system": {
+    "type": "normalized_on_rectified_reference",
+    "origin": "top_left",
+    "x_direction": "right",
+    "y_direction": "down",
+    "range": [0, 1],
+    "polygon_vertex_order": "clockwise"
+  },
+  "slots": [],
+  "slot_template_not_for_inference": {
+    "slot_id": null,
+    "polygon_xy_normalized": null,
+    "expected_sku": null,
+    "product_name": null
+  },
+  "notes": "Template only. Register a real shelf, reference image, ordered slot polygons and expected products. Validate geometry before activation. Save planogram_version in inspection history; expected products do not prove stock or actual SKU recognition."
+}

@@ -1,0 +1,13 @@
+{
+  "reviewer": "user",
+  "reviewed_at": "2026-12-10",
+  "snapshot": "data/working/label_review/relabel_001/fyp_review/annotations_003",
+  "manifest_sha256": "5063ec7b2a82cb863ea731be1eb94111084c976712372496b37ee05b8ea70f68",
+  "approved_images": 356,
+  "prior_states": {
+    "approved_positive": 17,
+    "pending_user": 339
+  },
+  "label_policy": "reviewed_then_draft_then_source",
+  "statement": "Người dùng xác nhận chốt cả 339 ảnh đang chờ để gộp với 17 ảnh đã chốt. Phần đã rà được lưu thành một bộ chung và giữ riêng nhóm test."
+}

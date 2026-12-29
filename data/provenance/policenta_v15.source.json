@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "example_only": false,
+  "source_id": "policenta_empty_shelf_v15",
+  "publisher": "Policenta",
+  "project_url": "https://universe.roboflow.com/policenta/empty-shelf-detection",
+  "version_url": "https://universe.roboflow.com/policenta/empty-shelf-detection/dataset/15",
+  "version_id": 15,
+  "version_display_name": "Version 13 1050 img no augmentation",
+  "license_as_listed": "CC BY 4.0",
+  "web_information_checked_on": "2026-12-04",
+  "published_metadata": {
+    "image_count": 1050,
+    "split_counts": {
+      "train": 731,
+      "val": 207,
+      "test": 112
+    },
+    "auto_orient": true,
+    "resize": "stretch_to_416x416",
+    "augmentations": "none",
+    "project_class_names": [
+      "Empty-space",
+      "'"
+    ]
+  },
+  "download_record": {
+    "downloaded_at": null,
+    "export_format": "YOLOv8 detection (README and ZIP filename)",
+    "relative_zip_path": "data/raw/public/policenta_v15/Empty shelf detection.v15-version-13-1050-img-no-augmentation.yolov8.zip",
+    "zip_sha256": "34a294839f612dc89cb1c4769808c6584ba9f7d04998f44439a2c961d4beda54",
+    "relative_export_directory": "data/raw/public/policenta_v15/Empty shelf detection.v15-version-13-1050-img-no-augmentation.yolov8",
+    "archive_linkage": "verified_by_member_sha256",
+    "archive_verified_entry_count": 2093,
+    "download_date_evidence": "Actual user download date not confirmed."
+  },
+  "observed_export": {
+    "verified": true,
+    "image_count": 1045,
+    "split_counts": {
+      "train": 727,
+      "val": 206,
+      "test": 112
+    },
+    "class_id_to_name": {
+      "0": "Void"
+    },
+    "source_readme_paths": [
+      "data/raw/public/policenta_v15/Empty shelf detection.v15-version-13-1050-img-no-augmentation.yolov8/README.dataset.txt",
+      "data/raw/public/policenta_v15/Empty shelf detection.v15-version-13-1050-img-no-augmentation.yolov8/README.roboflow.txt"
+    ],
+    "audit_report_path": "outputs/audits/policenta_v15_20261204T135612Z_777c7ec0/report.json",
+    "source_license_paths": [],
+    "source_yaml_path": "data/raw/public/policenta_v15/Empty shelf detection.v15-version-13-1050-img-no-augmentation.yolov8/data.yaml",
+    "source_identity": {
+      "status": "declared_metadata_matches_target",
+      "authenticated": false,
+      "roboflow_yaml_metadata": {
+        "workspace": "policenta",
+        "project": "empty-shelf-detection",
+        "version": 15,
+        "license": "CC BY 4.0",
+        "url": "https://universe.roboflow.com/policenta/empty-shelf-detection/dataset/15"
+      }
+    },
+    "license_declared": "CC BY 4.0",
+    "license_evidence": "data.yaml and README.dataset.txt",
+    "readme_roboflow_export_timestamp": "2023-11-21T14:26:00Z"
+  },
+  "derived_dataset": {
+    "version": null,
+    "class_mapping_decision_path": null,
+    "annotation_policy_version": null,
+    "manifest_path": null,
+    "changes_log_path": null
+  },
+  "notes": "Export files match ZIP byte for byte. The count declared in README is 1,050; inspection found 1,045. README.roboflow.txt describes Empty-space, and the actual data.yaml stores class 0 as Void. Mapping, empty label decisions and final split are pending."
+}
